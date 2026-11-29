@@ -94,6 +94,12 @@
 
   .services{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
   .svc{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 10px 30px rgba(11,78,162,.09);transition:.25s}
+  .svc[data-go]{cursor:pointer;display:flex;flex-direction:column}
+  .svc[data-go] .body{display:flex;flex-direction:column;flex:1}
+  .svc[data-go]:hover,.svc[data-go]:focus-visible{transform:translateY(-4px);box-shadow:0 16px 36px rgba(11,78,162,.18);outline:none}
+  .svc[data-go]:active{transform:scale(.98)}
+  .svc-go{margin-top:auto;padding-top:12px;font:700 .9rem "Noto Sans Sinhala",Inter,sans-serif;color:var(--red)}
+  #menu a.here{color:var(--red)}
   .svc:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(11,78,162,.18)}
   .svc .img{height:180px;background:var(--blue) center/cover no-repeat;position:relative}
   .svc .img::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:34px;background:#fff;clip-path:ellipse(75% 100% at 50% 100%)}
@@ -282,7 +288,12 @@
   .cname{font:600 .78rem Inter,sans-serif;color:var(--muted)}
   .iv-info .csw button{width:34px;height:34px}
   .iv-info .cname{font-size:.9rem;color:var(--ink)}
-  .pfacts{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
+  .pfacts{display:flex;gap:8px;flex-wrap:wrap}
+  .pblock{margin-top:auto;padding-top:8px;display:flex;flex-direction:column;gap:8px}
+  .pblock .pprices{margin-top:0;padding-top:0}
+  .pprices .ask b{font-family:"Noto Sans Sinhala",Inter,sans-serif;font-size:1rem;color:var(--blue)}
+  .pnote{margin:0;font:600 .74rem "Noto Sans Sinhala",Inter,sans-serif;color:#b42318}
+  .shop-note{margin:6px 0 0;font:700 .9rem "Noto Sans Sinhala",Inter,sans-serif;color:#b42318}
   .pfacts span{display:inline-flex;align-items:baseline;gap:5px;padding:7px 12px;border-radius:10px;font:600 .85rem Inter,"Noto Sans Sinhala",sans-serif}
   .pf-k{background:#e8eef7;color:var(--blue)}
   .pf-k b{font:700 1.05rem Oswald,Inter,sans-serif}
@@ -577,36 +588,40 @@
       <div class="bar"></div>
     </div>
     <div class="services">
-      <div class="svc reveal">
+      <div class="svc reveal" data-go="shop:Gutters" role="link" tabindex="0">
         <div class="img" style="background-image:url(gallery/thumbs/gutter-13.jpg)"></div>
         <div class="body">
           <h3>අමානෝ වැහිපීලි සවිකිරීම</h3>
           <div class="en">Amano Gutter Installation</div>
           <p>Colour-coated Amano gutters, valley gutters, down pipes and flashing — measured and fitted to your roof.</p>
+          <span class="svc-go">භාණ්ඩ බලන්න →</span>
         </div>
       </div>
-      <div class="svc reveal">
+      <div class="svc reveal" data-go="quote:1" role="link" tabindex="0">
         <div class="img" style="background-image:url(gallery/thumbs/gutter-05.jpg)"><div class="svc-ico" style="display:none"><svg viewBox="0 0 64 64"><path d="M6 20h52v6a8 8 0 0 1-8 8H14a8 8 0 0 1-8-8z"/><path d="M46 34v22"/><path d="M22 40v3M22 49v3"/><path d="M30 6l12 12-6 6-12-12z"/></svg></div></div>
         <div class="body">
           <h3>අමානෝ වැහිපීලි අලුත්වැඩියාව</h3>
           <div class="en">Gutter Repairs</div>
           <p>Leaks, rust, broken joints and blocked down pipes fixed fast — or full replacement when needed.</p>
+          <span class="svc-go">නොමිලේ ඇස්තමේන්තුවක් →</span>
         </div>
       </div>
-      <div class="svc reveal">
+      <div class="svc reveal" data-go="shop:Ceilings" role="link" tabindex="0">
         <div class="img" style="background-image:url(gallery/thumbs/ceiling-46.jpg)"></div>
         <div class="body">
           <h3>අයි පැනල් සිවිලිම</h3>
           <div class="en">i-Panel Ceiling</div>
           <p>Modern i-Panel ceilings in wood and white finishes, with cove lighting and spotlights.</p>
+          <span class="svc-go">භාණ්ඩ බලන්න →</span>
         </div>
       </div>
-      <div class="svc reveal">
+      <div class="svc reveal" data-go="quote:3" role="link" tabindex="0">
         <div class="img" style="background-image:url(gallery/thumbs/gutter-08.jpg)"></div>
         <div class="body">
           <h3>යකඩ වහල</h3>
           <div class="en">Iron / Metal Roofing</div>
           <p>Steel roof frames and metal roofing sheets, plus iron works such as gates, grills and railings.</p>
+          <span class="svc-go">නොමිලේ ඇස්තමේන්තුවක් →</span>
         </div>
       </div>
     </div>
@@ -672,6 +687,7 @@
       <span class="kicker">In Stock · Shop</span>
       <h2>අපේ භාණ්ඩ</h2>
       <p class="si">දැනට තොගයේ ඇති භාණ්ඩ — ඇණවුම් කිරීමට අමතන්න හෝ WhatsApp කරන්න.</p>
+      <p class="shop-note">* සියලුම මිල ගණන් වෙනස් විය හැක · Prices may change</p>
       <div class="bar"></div>
     </div>
     <div class="shop-filters filters" id="shop-filters"></div>
@@ -957,13 +973,17 @@
   const lb=document.getElementById('lb'), lbimg=document.getElementById('lbimg'), lbcnt=document.getElementById('lbcnt');
   let cur=0;
   const show=i=>{ cur=(i+list.length)%list.length; lbimg.src=fullOf(list[cur]); lbcnt.textContent=(cur+1)+' / '+list.length; };
-  gal.onclick=e=>{ const b=e.target.closest('.g'); if(!b) return; show(+b.dataset.i); lb.classList.add('open'); };
-  lb.querySelector('.x').onclick=()=>lb.classList.remove('open');
+  // the open photo is a step in the browser history: the phone's BACK button closes it (and does not leave the site)
+  const openLb=i=>{ show(i); lb.classList.add('open'); lb.setAttribute('aria-hidden','false'); if(!(history.state&&history.state.lb)) history.pushState({lb:1},''); };
+  const closeLb=()=>{ if(!lb.classList.contains('open')) return; lb.classList.remove('open'); lb.setAttribute('aria-hidden','true'); if(history.state&&history.state.lb) history.back(); };
+  window.addEventListener('popstate',()=>{ if(lb.classList.contains('open')&&!(history.state&&history.state.lb)){ lb.classList.remove('open'); lb.setAttribute('aria-hidden','true'); } });
+  gal.onclick=e=>{ const b=e.target.closest('.g'); if(!b) return; openLb(+b.dataset.i); };
+  lb.querySelector('.x').onclick=closeLb;
   lb.querySelector('.pv').onclick=()=>show(cur-1);
   lb.querySelector('.nx').onclick=()=>show(cur+1);
-  lb.onclick=e=>{ if(e.target===lb) lb.classList.remove('open'); };
+  lb.onclick=e=>{ if(e.target===lb) closeLb(); };
   document.addEventListener('keydown',e=>{ if(!lb.classList.contains('open')) return;
-    if(e.key==='Escape') lb.classList.remove('open'); if(e.key==='ArrowLeft') show(cur-1); if(e.key==='ArrowRight') show(cur+1); });
+    if(e.key==='Escape') closeLb(); if(e.key==='ArrowLeft') show(cur-1); if(e.key==='ArrowRight') show(cur+1); });
   let sx=0; lb.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
   lb.addEventListener('touchend',e=>{ const d=e.changedTouches[0].clientX-sx; if(Math.abs(d)>50) show(cur+(d<0?1:-1)); });
   render();
@@ -986,6 +1006,30 @@
   const badge=document.querySelector('.badge');
   badge.addEventListener('animationend',()=>badge.classList.add('float'),{once:true});
 
+  // service cards
+  document.querySelectorAll('.svc[data-go]').forEach(card => {
+    const go = () => {
+      const [kind, v] = card.dataset.go.split(':');
+      if (kind === 'shop'){
+        const c = CATS.find(x => x.parent_id == null && x.name_en === v);
+        if (c){ shopMain = c.id; shopSub = 'all'; renderShop(); }
+        document.getElementById(document.getElementById('shop').hidden ? 'contact' : 'shop').scrollIntoView({ behavior: 'smooth' });
+      } else {
+        const sel = document.getElementById('svc'); sel.selectedIndex = +v;
+        document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+        setTimeout(() => document.getElementById('name').focus({ preventScroll: true }), 700);
+      }
+    };
+    card.addEventListener('click', go);
+    card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); go(); } });
+  });
+  // menu: the section you are looking at is highlighted
+  if ('IntersectionObserver' in window){
+    const navA = new Map([...document.querySelectorAll('#menu a[href^="#"]')].map(a => [a.getAttribute('href').slice(1), a]));
+    const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ navA.forEach(a => a.classList.remove('here')); navA.get(e.target.id)?.classList.add('here'); } }),
+      { rootMargin: '-45% 0px -50% 0px' });
+    navA.forEach((a, id) => { const sec = document.getElementById(id); if (sec) seen.observe(sec); });
+  }
   const quote = document.getElementById('quote');
   quote.addEventListener('submit', e => {
     e.preventDefault();
@@ -1082,17 +1126,29 @@
   const waLink = p => { const c = hasProf(p) ? colOf(p) : null, f = finOf(p);
     return `https://wa.me/${PHONE}?text=${encodeURIComponent('Hello A.D. Engineering, I would like to know more about: '+p.name+(p.size?' ('+p.size+')':'')+(hasProf(p)?' — Korean':'')+(c?' — colour '+c[0]+' '+c[1]:'')+(f?' — colour '+f.name:''))}`; };
   // Korean sheet / 0.47 mm / 10 year warranty apply to the sheet-metal items only (not PVC ceiling items)
-  const priceBoxes = p => !hasProf(p) ? '' : `
-    <div class="pfacts">
-      <span class="pf-k">${tx('fact.korean', `<b>Korean</b> තහඩු · <b>${window.AD_SHEET_MM || 0.47}mm</b>`)}</span>
-      <span class="pf-w">${tx('fact.warranty', '<b>10</b> Year Warranty <small>· අවුරුදු 10 වගකීම</small>')}</span>
-    </div>`;
+  // Prices: the Korean sheet price (the version shown on the website) — sale + fixing, with "prices may change".
+  // Items without a price say "call for the price". In the web editor every price can be tapped and changed.
+  const UNIT_SI = { 'per ft': 'අඩියකට', 'each': 'එකකට', 'per sq.ft': 'වර්ග අඩියකට', 'per sheet': 'තහඩුවකට', 'per meter': 'මීටරයකට' };
+  const unitTxt = u => u ? (UNIT_SI[u] ? `${UNIT_SI[u]} · ${u}` : u) : '';
+  const priceBoxes = p => {
+    const q = priceOf(p), hp = has(q.price), hf = has(q.fixing_price), u = esc(unitTxt(p.unit));
+    const facts = !hasProf(p) ? '' : `
+      <div class="pfacts">
+        <span class="pf-k">${tx('fact.korean', `<b>Korean</b> තහඩු · <b>${window.AD_SHEET_MM || 0.47}mm</b>`)}</span>
+        <span class="pf-w">${tx('fact.warranty', '<b>10</b> Year Warranty <small>· අවුරුදු 10 වගකීම</small>')}</span>
+      </div>`;
+    const box = (cls, label, f, has1, val) => `<div class="${cls}"><small>${label}</small><b data-pp="${f}" data-pid="${p.id}" data-ph="+ මිල දාන්න">${has1 ? money(val) : ''}</b>${has1 && u ? `<em>${u}</em>` : ''}</div>`;
+    const sale = hp || EDIT ? box('', tx('price.sale', 'විකුණුම් මිල'), 'price', hp, q.price)
+                            : `<div class="ask"><small>${tx('price.label', 'මිල')}</small><b>${tx('price.ask', 'මිල සඳහා අමතන්න')}</b></div>`;
+    const fix = hf || EDIT ? box('fx', tx('price.fix', 'සවි කිරීමේ මිල'), 'fixing_price', hf, q.fixing_price) : '';
+    return `<div class="pblock">${facts}<div class="pprices">${sale}${fix}</div>${hp || hf || EDIT ? `<p class="pnote">${tx('price.note', '* මිල වෙනස් විය හැක · Prices may change')}</p>` : ''}</div>`;
+  };
   const variantBtns = () => '';
   // switch version: update prices + WhatsApp text in place (the 3D model keeps running)
   function pickVariant(root, p, k){
     chosen.set(p.id, k);
     root.querySelectorAll('.vsel button').forEach(b => { const on = +b.dataset.var === k; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
-    const box = root.querySelector('.pprices'); if (box) box.outerHTML = priceBoxes(p);
+    const box = root.querySelector('.pblock'); if (box) box.outerHTML = priceBoxes(p);
     root.querySelectorAll('a.btn-wa').forEach(a => a.href = waLink(p));
   }
   const media = (p, cls='') => hasProf(p)

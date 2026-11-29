@@ -46,6 +46,9 @@
     body.ad-edit [data-tk]:hover, body.ad-edit [data-cat]:hover{outline:2px solid #0b4ea2}
     body.ad-edit .prod [data-tk], body.ad-edit .prod [data-pf]{outline:0;box-shadow:none}
     body.ad-edit [data-pf]:empty::before{content:attr(data-ph);opacity:.45}
+    body.ad-edit [data-pp]{outline:1.5px dashed rgba(227,30,36,.55);outline-offset:2px;border-radius:3px;cursor:text}
+    body.ad-edit [data-pp]:empty::before{content:attr(data-ph);opacity:.5;font-size:.8em}
+    body.ad-edit .prod [data-pp]{outline:0}
     body.ad-edit .inst-key{display:grid !important}
     .ad-bar{flex-direction:column;align-items:stretch}
     .ad-bar .ad-row{display:flex;gap:6px}
@@ -85,14 +88,14 @@
   addEventListener('scroll', () => placeBar(barFor), true); addEventListener('resize', () => placeBar(barFor));
 
   // what can be edited, and the same thing again after the page redrew it (e.g. after switching a shop tab)
-  const EDITABLE = '[data-ek],[data-s],[data-pf],[data-ei],[data-tk],[data-cat]';
+  const EDITABLE = '[data-ek],[data-s],[data-pf],[data-ei],[data-tk],[data-cat],[data-pp]';
   function resolve(el){
     if (!el || el.isConnected) return el;
     const d = el.dataset, sel = d.ek ? `[data-ek="${CSS.escape(d.ek)}"]` : d.tk ? `[data-tk="${CSS.escape(d.tk)}"]` : d.s ? `[data-s="${d.s}"]`
-      : d.cat ? `[data-cat="${d.cat}"][data-cf="${d.cf}"]` : d.pf ? `[data-pf="${d.pf}"][data-pid="${d.pid}"]` : null;
+      : d.cat ? `[data-cat="${d.cat}"][data-cf="${d.cf}"]` : d.pf ? `[data-pf="${d.pf}"][data-pid="${d.pid}"]` : d.pp ? `[data-pp="${d.pp}"][data-pid="${d.pid}"]` : null;
     return sel ? [...document.querySelectorAll(sel)].find(x => x.offsetParent !== null) || document.querySelector(sel) : null;
   }
-  const kindOf = el => el.dataset.ek ? 'text' : el.dataset.tk ? 'ui' : el.dataset.s ? 'setting' : el.dataset.cat ? 'category' : el.dataset.pf ? 'item' : '';
+  const kindOf = el => el.dataset.ek ? 'text' : el.dataset.tk ? 'ui' : el.dataset.s ? 'setting' : el.dataset.cat ? 'category' : el.dataset.pf ? 'item' : el.dataset.pp ? 'price' : '';
   const canReset = el => !!(el.dataset.ek || el.dataset.tk);
 
   // ---------- text, edited right where it is ----------
@@ -145,6 +148,7 @@
     if (kind === 'setting') return saveSetting(el, before);
     if (kind === 'item') return saveProduct(el, before);
     if (kind === 'category') return saveCategory(el, before);
+    if (kind === 'price') return savePrice(el, before);
     if (!plain(el)){ el.innerHTML = before; return tell('හිස් කරන්න බැහැ — ↺ මුල් එක ඔබන්න · Text cannot be empty', 'err'); }
     try {
       if (kind === 'ui'){
@@ -201,6 +205,23 @@
       tell('✓ Save වුණා — භාණ්ඩය වෙනස් වුණා');
     } catch (err){ el.innerHTML = before; tell('Save වුණේ නැහැ: ' + err.message, 'err'); }
   }
+  // prices (sale / fixing): the item's price, and the Korean version's price that the website shows
+  async function savePrice(el, before){
+    const p = PRODUCTS.find(x => x.id == el.dataset.pid), f = el.dataset.pp; if (!p){ el.innerHTML = before; return; }
+    const txt = plain(el).replace(/rs\.?/i, '').replace(/,/g, '').trim();
+    const val = txt === '' ? null : Number(txt);
+    if (val !== null && !(isFinite(val) && val >= 0)){ el.innerHTML = before; return tell('අංකයක් දාන්න (උදා: 275) · Enter a number', 'err'); }
+    const vs = Array.isArray(p.variants) ? p.variants.map(v => ({ ...v })) : [];
+    if (vs.length) vs[0][f] = val;
+    const row = { [f]: val }; if (vs.length) row.variants = vs;
+    try {
+      await rest('products?id=eq.' + encodeURIComponent(p.id), { method: 'PATCH', body: JSON.stringify(row) });
+      Object.assign(p, row);
+      document.querySelectorAll(`.prod[data-item="${p.id}"] .pblock, #item-view .pblock`).forEach(b => { if (b.closest('.prod') || p.id == openId) b.outerHTML = priceBoxes(p); });
+      tell(val === null ? '✓ මිල අයින් කළා — "මිල සඳහා අමතන්න" පෙන්නයි' : '✓ මිල Save වුණා — ' + money(val));
+    } catch (err){ el.innerHTML = before; tell('Save වුණේ නැහැ: ' + err.message, 'err'); }
+  }
+
   // category names (shop tabs, size buttons, group headings, the label in the item view)
   async function saveCategory(el, before){
     const id = +el.dataset.cat, f = el.dataset.cf, val = plain(el), c = CATS.find(x => x.id == id);
