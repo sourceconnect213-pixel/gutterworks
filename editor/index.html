@@ -6,7 +6,13 @@
 <meta name="theme-color" content="#05285a">
 <meta name="robots" content="noindex">
 <title>A.D. Engineering · Main Admin</title>
-<link rel="icon" href="../admin/icon-192.png">
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="AD Main Admin">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Noto+Sans+Sinhala:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -31,7 +37,13 @@
   .err{color:#b42318;font-weight:700;min-height:1.4em;margin:10px 0 0;text-align:center}
   /* app */
   .app{display:flex;flex-direction:column;height:100%}
-  .top{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 10px;background:var(--navy);color:#fff}
+  .top{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 10px;padding-top:max(8px,env(safe-area-inset-top));padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right));background:var(--navy);color:#fff}
+  .login{padding-top:max(20px,env(safe-area-inset-top))}
+  .stage{padding-bottom:env(safe-area-inset-bottom)}
+  .tb.inst{background:#16a34a}
+  .ios-tip{position:fixed;left:10px;right:10px;bottom:max(12px,env(safe-area-inset-bottom));z-index:50;background:#fff;color:#101828;border-radius:14px;padding:14px 16px;box-shadow:0 12px 30px rgba(0,0,0,.3);font-weight:600}
+  .ios-tip b{color:var(--navy)}
+  .ios-tip button{float:right;border:0;background:none;font-size:1.2rem;margin:-6px -6px 0 6px}
   .brand{display:flex;align-items:center;gap:8px;font-weight:800;margin-right:6px;white-space:nowrap}
   .brand img{width:34px;height:34px;background:#fff;border-radius:8px;padding:3px}
   .seg{display:flex;background:rgba(255,255,255,.12);border-radius:12px;padding:3px}
@@ -86,6 +98,7 @@
     </div>
     <span class="status" id="status">Loading…</span>
     <span class="sp"></span>
+    <button type="button" class="tb inst" id="install" hidden>📲 Install</button>
     <button type="button" class="tb" id="reload">↻</button>
     <a class="tb" href="../" target="_blank" rel="noopener">Site ↗</a>
     <button type="button" class="tb red" id="logout">Logout</button>
@@ -94,6 +107,9 @@
   <div class="stage" id="stage-site"><iframe id="site" title="Website (edit)"></iframe></div>
   <div class="stage" id="stage-admin" hidden><iframe id="adm" title="Admin"></iframe></div>
 </div>
+
+<div class="ios-tip" id="ios-tip" hidden><button type="button" id="ios-x" aria-label="Close">✕</button>
+  iPhone / iPad: පහළ <b>Share ⬆</b> button එක ඔබලා <b>"Add to Home Screen"</b> තෝරන්න — Main Admin එක app එකක් වගේ open වෙයි.</div>
 
 <script src="../config.js"></script>
 <script src="../admin/supabase.js"></script>
@@ -155,6 +171,21 @@
     if (f === $('#site')) f.src = '../index.html?edit=1&t=' + Date.now(); else f.contentWindow?.location.reload();
   };
   sb.auth.onAuthStateChange(ev => { if (ev === 'SIGNED_OUT') show('login'); });
+
+  // ---------- install as an app (PWA) ----------
+  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  let deferred = null;
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; if (!standalone) $('#install').hidden = false; });
+  $('#install').onclick = async () => {
+    if (deferred){ deferred.prompt(); const { outcome } = await deferred.userChoice; deferred = null; if (outcome === 'accepted') $('#install').hidden = true; }
+    else $('#ios-tip').hidden = false;
+  };
+  addEventListener('appinstalled', () => { $('#install').hidden = true; window.AD_EDITOR.status('✓ App එක install වුණා', 'ok'); });
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (ios && !standalone){ $('#install').hidden = false; }
+  $('#ios-x').onclick = () => $('#ios-tip').hidden = true;
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+
   start();
 })();
 </script>
