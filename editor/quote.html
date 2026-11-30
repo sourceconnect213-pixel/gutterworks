@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#05285a">
+<meta name="robots" content="noindex">
+<title>Quotation · A.D. Engineering</title>
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Noto+Sans+Sinhala:wght@400;600;700;800&family=Noto+Serif+Sinhala:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{--navy:#05285a;--qnavy:#002060;--blue:#0b4ea2;--red:#e31e24;--line:#d0d5dd;--muted:#667085;--ok:#16a34a}
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{font:500 15px/1.45 Inter,'Noto Sans Sinhala',sans-serif;color:#101828;background:#eef2f7;-webkit-text-size-adjust:100%}
+  [hidden]{display:none!important}
+  button,input,select,textarea{font:inherit;color:inherit}
+  button{cursor:pointer}
+  input,select{border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;min-height:46px;background:#fff;width:100%}
+  input:focus,select:focus{outline:2px solid var(--blue);outline-offset:0;border-color:var(--blue)}
+  label{display:block;font-weight:700;font-size:.86rem;color:#344054}
+  label>input,label>select,label>.qu{margin-top:4px}
+  .b{border:0;border-radius:12px;padding:10px 14px;min-height:46px;font-weight:800;background:#e4e9f1;color:var(--navy);display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+  .b.navy{background:var(--qnavy);color:#fff}.b.red{background:var(--red);color:#fff}.b.green{background:var(--ok);color:#fff}
+  .b:disabled{opacity:.55;cursor:default}
+  /* top switch */
+  .qbar{position:sticky;top:0;z-index:20;display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 12px;background:#fff;border-bottom:1px solid var(--line)}
+  .qbar .seg{display:flex;background:#eef2f7;border-radius:12px;padding:3px}
+  .qbar .seg button{border:0;background:none;padding:8px 12px;border-radius:9px;min-height:40px;font-weight:800;color:var(--navy)}
+  .qbar .seg button.on{background:var(--qnavy);color:#fff}
+  .qbar .sp{flex:1}
+  .state{font-weight:700;font-size:.85rem;padding:4px 10px;border-radius:999px;background:#fef0c7;color:#7a4b00}
+  .state.saved{background:#dcfae6;color:#05603a}
+  /* layout */
+  .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;padding:14px 12px 120px;max-width:1500px;margin:0 auto}
+  @media (min-width:1100px){ .wrap{grid-template-columns:minmax(0,560px) minmax(0,1fr)} .pv{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 90px);overflow:auto} .pvbtn{display:none!important} }
+  @media (max-width:1099px){ .pv{display:none} .pv.open{display:block;position:fixed;inset:0;z-index:60;background:#5b6472;overflow:auto;padding:58px 10px 20px} }
+  .card{background:#fff;border-radius:16px;padding:14px;box-shadow:0 1px 3px rgba(16,24,40,.08)}
+  .card h3{margin:0 0 10px;font-size:1.02rem;color:var(--navy);display:flex;align-items:center;gap:8px}
+  .card h3 small{font-weight:600;color:var(--muted);font-size:.8rem}
+  .g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .g2 .full{grid-column:1/-1}
+  @media (max-width:420px){ .g2{grid-template-columns:1fr} }
+  /* price mode */
+  .pm{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 12px}
+  .pm button{flex:1;min-width:140px;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:9px 10px;font-weight:800;color:#344054;min-height:46px}
+  .pm button.on{border-color:var(--qnavy);background:#e8eefb;color:var(--qnavy)}
+  /* lines */
+  .ln{border:1.5px solid var(--line);border-radius:14px;padding:10px;margin-bottom:10px;background:#fbfcfe}
+  .ln-h{display:flex;gap:8px;align-items:center}
+  .ln-no{font-weight:800;color:var(--qnavy);min-width:2.2em}
+  .ln-h input{flex:1;font-weight:700}
+  .ln-x{display:flex;gap:4px}
+  .ln-x button{border:0;background:#eef2f7;border-radius:9px;width:40px;height:40px;font-weight:800;color:#475467}
+  .ln-x button.del{background:#fee4e2;color:#b42318}
+  .ln-si{font-size:.8rem;color:var(--muted);margin:3px 0 0 2.9em}
+  .ln-g{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:8px;margin-top:8px;align-items:end}
+  @media (max-width:520px){ .ln-g{grid-template-columns:1fr 1fr} .ln-a{grid-column:1/-1} }
+  .qu{display:flex;gap:4px}.qu input{min-width:0}.qu select{width:auto;padding:10px 6px}
+  .ln-a{text-align:right;font-weight:800;color:var(--navy);padding-bottom:10px}
+  .ln-a span{display:block;font-size:.78rem;color:var(--muted);font-weight:700}
+  .empty{color:var(--muted);text-align:center;padding:16px;border:1.5px dashed var(--line);border-radius:14px;margin-bottom:10px}
+  .adds{display:flex;gap:8px;flex-wrap:wrap}.adds .b{flex:1}
+  .tot{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding:12px 14px;border-radius:14px;background:var(--qnavy);color:#fff;font-weight:800;font-size:1.15rem}
+  .tot b{font-size:1.35rem}
+  .note{display:flex;gap:6px;margin-bottom:8px;align-items:center}
+  .note::before{content:'•';font-size:1.3rem;color:#344054;width:.8em;text-align:center}
+  .note button{border:0;background:#fee4e2;color:#b42318;border-radius:9px;width:40px;height:40px;flex:none;font-weight:800}
+  /* action bar */
+  .act{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid var(--line);padding:8px 10px;padding-bottom:max(8px,env(safe-area-inset-bottom));display:flex;gap:6px;overflow-x:auto}
+  .act .b{flex:1 0 auto}
+  /* preview */
+  .pv .pages{display:flex;flex-direction:column;align-items:center;gap:14px}
+  .qpage{background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.25);display:block}
+  .pv-close{position:fixed;top:10px;right:10px;z-index:61}
+  .pv:not(.open) .pv-close{display:none}
+  .pv-note{color:#fff;text-align:center;font-weight:700;margin:0 0 8px}
+  @media (min-width:1100px){ .pv-note{color:var(--muted)} }
+  /* list */
+  .list{max-width:900px;margin:0 auto;padding:14px 12px 40px}
+  .qi{background:#fff;border-radius:14px;padding:12px 14px;margin-bottom:10px;box-shadow:0 1px 3px rgba(16,24,40,.08)}
+  .qi-top{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+  .qi-no{font-weight:800;color:#fff;background:var(--qnavy);border-radius:8px;padding:2px 8px}
+  .qi-c{font-weight:800;flex:1;min-width:8em}
+  .qi-t{font-weight:800;color:var(--navy)}
+  .qi-m{color:var(--muted);font-size:.86rem;margin:4px 0 8px}
+  .qi-b{display:flex;gap:6px;flex-wrap:wrap}.qi-b .b{min-height:40px;padding:8px 12px;flex:1}
+  /* item picker */
+  .sheet{position:fixed;inset:0;z-index:70;background:rgba(16,24,40,.55);display:flex;align-items:flex-end;justify-content:center}
+  .sheet .box{background:#fff;width:100%;max-width:720px;max-height:92vh;border-radius:20px 20px 0 0;display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom)}
+  @media (min-width:760px){ .sheet{align-items:center} .sheet .box{border-radius:20px;max-height:86vh} }
+  .sh-h{display:flex;gap:8px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line)}
+  .sh-h b{flex:1;font-size:1.05rem;color:var(--navy)}
+  .sh-h .x{border:0;background:#eef2f7;border-radius:10px;width:44px;height:44px;font-size:1.1rem}
+  .sh-s{padding:10px 14px}
+  .sh-l{overflow:auto;padding:0 14px 14px}
+  .cat{font-weight:800;color:var(--qnavy);margin:12px 0 6px;font-size:.92rem;position:sticky;top:0;background:#fff;padding:4px 0}
+  .it{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;margin-bottom:6px;min-height:52px}
+  .it:hover{border-color:var(--blue)}
+  .it .nm{flex:1;font-weight:700}
+  .it .nm small{display:block;color:var(--muted);font-weight:600}
+  .it .pr{font-size:.82rem;color:var(--navy);font-weight:700;text-align:right;white-space:nowrap}
+  .qs{padding:14px;overflow:auto}
+  .qs h4{margin:0 0 2px;font-size:1.1rem;color:var(--navy)}
+  .qs .si{color:var(--muted);margin:0 0 12px}
+  .qs .big input{font-size:1.5rem;font-weight:800;min-height:58px;text-align:center}
+  .qs .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+  .qs .amt{margin:14px 0;padding:12px;border-radius:12px;background:#e8eefb;color:var(--qnavy);font-weight:800;font-size:1.2rem;text-align:center}
+  .qs .btns{display:flex;gap:8px}.qs .btns .b{flex:1}
+  .toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);z-index:90;background:#101828;color:#fff;padding:10px 16px;border-radius:12px;font-weight:700;max-width:92vw;box-shadow:0 10px 30px rgba(0,0,0,.3);pointer-events:none}
+  .toast.err{background:#b42318}.toast.ok{background:var(--ok)}
+  .gate{max-width:440px;margin:60px auto;text-align:center;background:#fff;border-radius:16px;padding:24px}
+  .err-t{color:#b42318;font-weight:700}
+  @media (max-width:640px){
+    .qbar{padding:8px;gap:6px} .qbar .seg{flex-basis:100%} .qbar .seg button{flex:1;padding:8px 6px} .qbar .sp{display:none}
+    .qbar .state{flex:1;text-align:center} .qbar .lg{display:none} .qbar #new{min-height:36px;padding:6px 12px}
+    .act{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;overflow:visible}
+    .act .b{min-height:44px;padding:8px 6px;font-size:.92rem}
+    .act .lg{display:none}
+    .wrap{padding-bottom:150px}
+  }
+  @media (max-width:360px){ .act .b{font-size:.84rem;padding:8px 3px} .act{gap:4px} }
+</style>
+</head>
+<body>
+
+<div class="gate" id="gate">Loading…</div>
+
+<div id="app" hidden>
+  <div class="qbar">
+    <div class="seg">
+      <button type="button" data-v="form" class="on" id="tab-form">📄 Quotation</button>
+      <button type="button" data-v="list" id="tab-list">📂 පරණ ඒවා <span id="cnt"></span></button>
+    </div>
+    <span class="state" id="state">අලුත්</span>
+    <span class="sp"></span>
+    <button type="button" class="b" id="new">➕ අලුත්<span class="lg"> එකක්</span></button>
+  </div>
+
+  <!-- ===== form ===== -->
+  <div id="v-form" class="wrap">
+    <div>
+      <div class="card">
+        <h3>👤 පාරිභෝගිකයා <small>Customer</small></h3>
+        <div class="g2">
+          <label>No (Quotation අංකය)<input id="f-no" inputmode="numeric" autocomplete="off"></label>
+          <label>Date · දිනය<input id="f-date" type="date"></label>
+          <label class="full">To · නම<input id="f-customer" autocomplete="off" placeholder="උදා: Galloluwa"></label>
+          <label>Phone · දුරකථනය<input id="f-phone" type="tel" inputmode="tel" autocomplete="off"></label>
+          <label>Prepared by<input id="f-prep" autocomplete="off" list="prep-list"></label>
+          <label class="full">Color · පාට<input id="f-color" autocomplete="off" list="color-list" placeholder="(හිස්ව තියන්නත් පුළුවන්)"></label>
+        </div>
+        <datalist id="prep-list"><option value="Ms.Iresha"><option value="Mr.A.D.S.J. Kumara"></datalist>
+        <datalist id="color-list"><option value="Dark Chocolate Brown"><option value="Terracotta Red"><option value="Off White"><option value="Forest Green"><option value="Beige"><option value="Royal Blue"><option value="Black"></datalist>
+      </div>
+
+      <div class="card" style="margin-top:14px">
+        <h3>🧾 භාණ්ඩ <small>Items</small></h3>
+        <div class="pm" id="pm">
+          <button type="button" data-m="fix" class="on">🔧 සවි කිරීම සමඟ මිල</button>
+          <button type="button" data-m="sale">🛒 බඩු විතරක් මිල</button>
+        </div>
+        <div id="lines"></div>
+        <div class="adds">
+          <button type="button" class="b navy" id="add">➕ භාණ්ඩයක් තෝරන්න</button>
+          <button type="button" class="b" id="add-custom">✍ වෙනත් එකක්</button>
+        </div>
+        <div class="tot"><span>TOTAL (Rs.)</span><b id="total">0.00</b></div>
+      </div>
+
+      <div class="card" style="margin-top:14px">
+        <h3>📝 Notes <small>table එකට පහළින්</small></h3>
+        <div id="notes"></div>
+        <div class="adds"><button type="button" class="b" id="add-note">➕ Note එකක්</button><button type="button" class="b" id="def-notes">↺ මුල් notes</button></div>
+      </div>
+    </div>
+
+    <div class="pv" id="pv">
+      <button type="button" class="b red pv-close" id="pv-close">✕ වහන්න</button>
+      <p class="pv-note">👁 PDF එක මේ විදියටම එනවා</p>
+      <div class="pages" id="pages"></div>
+    </div>
+  </div>
+
+  <!-- ===== saved quotations ===== -->
+  <div id="v-list" class="list" hidden>
+    <input id="search" type="search" placeholder="🔍 නම / phone / අංකය හොයන්න" autocomplete="off">
+    <p class="qi-m" id="list-msg"></p>
+    <div id="qlist"></div>
+  </div>
+
+  <div class="act" id="act">
+    <button type="button" class="b pvbtn" id="pv-open">👁 බලන්න</button>
+    <button type="button" class="b navy" id="save">💾 Save</button>
+    <button type="button" class="b green" id="share">📤 WhatsApp<span class="lg"> / Share</span></button>
+    <button type="button" class="b" id="dl">⬇ PDF</button>
+    <button type="button" class="b" id="print">🖨 Print</button>
+    <button type="button" class="b" id="copy" hidden>📋 Copy → අලුත්</button>
+  </div>
+</div>
+
+<!-- item picker -->
+<div class="sheet" id="picker" hidden>
+  <div class="box" role="dialog" aria-modal="true" aria-labelledby="pk-t">
+    <div class="sh-h"><b id="pk-t">භාණ්ඩයක් තෝරන්න</b><button type="button" class="x" id="pk-x" aria-label="Close">✕</button></div>
+    <div id="pk-pick">
+      <div class="sh-s"><input id="pk-s" type="search" placeholder="🔍 හොයන්න (Gutter, Valance, ඇණ …)" autocomplete="off"></div>
+      <div class="sh-l" id="pk-l"></div>
+    </div>
+    <div class="qs" id="pk-qty" hidden>
+      <h4 id="qs-n"></h4>
+      <p class="si" id="qs-si"></p>
+      <div class="pm" id="qs-pm">
+        <button type="button" data-m="fix">🔧 සවි කිරීම සමඟ</button>
+        <button type="button" data-m="sale">🛒 බඩු විතරක්</button>
+      </div>
+      <label class="big"><span id="qs-ql">අඩි කීයද? (ft)</span><input id="qs-q" inputmode="decimal" autocomplete="off" placeholder="0"></label>
+      <div class="row">
+        <label><span id="qs-pl">අඩියක මිල (Rs.)</span><input id="qs-p" inputmode="decimal" autocomplete="off"></label>
+        <label>ඒකකය · Unit<select id="qs-u"><option value="ft">අඩි (ft)</option><option value="Nos">ගණන (Nos)</option><option value="sq.ft">වර්ග අඩි (sq.ft)</option><option value="m">මීටර් (m)</option></select></label>
+      </div>
+      <label style="margin-top:10px">Quotation එකේ නම (English)<input id="qs-d" autocomplete="off"></label>
+      <div class="amt" id="qs-a">= Rs. 0.00</div>
+      <p class="err-t" id="qs-e"></p>
+      <div class="btns"><button type="button" class="b" id="qs-back">← ආපසු</button><button type="button" class="b navy" id="qs-add">➕ එකතු කරන්න</button></div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="../config.js"></script>
+<script src="../admin/supabase.js"></script>
+<script src="../vendor/jspdf/jspdf.umd.min.js"></script>
+<script src="quote-doc.js?v=1"></script>
+<script src="quote.js?v=1"></script>
+</body>
+</html>

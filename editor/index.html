@@ -64,6 +64,8 @@
     .brand span{display:none}
     .devs{display:none}
     .status{order:9;flex-basis:100%;max-width:none;text-align:center}
+    .seg .lg{display:none}
+    .seg button{padding:9px 10px}
   }
 </style>
 </head>
@@ -88,8 +90,9 @@
   <div class="top">
     <div class="brand"><img src="../admin/logo-mark.png" alt=""><span>Main Admin</span></div>
     <div class="seg" role="tablist">
-      <button type="button" data-tab="site" class="on">✏️ Site එක</button>
-      <button type="button" data-tab="admin">⚙ භාණ්ඩ / පින්තූර / ඉල්ලීම්</button>
+      <button type="button" data-tab="site" class="on">✏️ Site<span class="lg"> එක</span></button>
+      <button type="button" data-tab="admin">⚙ භාණ්ඩ<span class="lg"> / පින්තූර / ඉල්ලීම්</span></button>
+      <button type="button" data-tab="quote">📄 Quotation</button>
     </div>
     <div class="seg devs" id="devs">
       <button type="button" data-dev="phone" title="Phone">📱</button>
@@ -106,6 +109,7 @@
   <div class="tip" id="tip">ඕනම අකුරක් ටච් කරන්න → වෙනස් කරන්න → <b>✓ Save</b> · පින්තූරයක් ටච් කරලා 📷 මාරු කරන්න · භාණ්ඩයක් open කරලා නම / විස්තරය වෙනස් කරන්න · <b>↺ මුල් එක</b> = පරණ එකට</div>
   <div class="stage" id="stage-site"><iframe id="site" title="Website (edit)"></iframe></div>
   <div class="stage" id="stage-admin" hidden><iframe id="adm" title="Admin"></iframe></div>
+  <div class="stage" id="stage-quote" hidden><iframe id="qt" title="Quotation" allow="web-share; clipboard-write"></iframe></div>
 </div>
 
 <div class="ios-tip" id="ios-tip" hidden><button type="button" id="ios-x" aria-label="Close">✕</button>
@@ -152,22 +156,24 @@
     if (error) { $('#err').textContent = 'Email හෝ password වැරදියි · ' + error.message; return; }
     start();
   };
-  $('#logout').onclick = async () => { await sb.auth.signOut(); $('#site').removeAttribute('src'); $('#adm').removeAttribute('src'); show('login'); };
+  $('#logout').onclick = async () => { await sb.auth.signOut(); $('#site').removeAttribute('src'); $('#adm').removeAttribute('src'); $('#qt').removeAttribute('src'); show('login'); };
 
   // tabs, device sizes, reload
   document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => {
     const t = b.dataset.tab;
     document.querySelectorAll('[data-tab]').forEach(x => x.classList.toggle('on', x === b));
-    $('#stage-site').hidden = t !== 'site'; $('#stage-admin').hidden = t !== 'admin';
+    $('#stage-site').hidden = t !== 'site'; $('#stage-admin').hidden = t !== 'admin'; $('#stage-quote').hidden = t !== 'quote';
     $('#tip').hidden = t !== 'site'; $('#devs').style.visibility = t === 'site' ? '' : 'hidden';
+    $('#status').hidden = t === 'quote';
     if (t === 'admin' && !$('#adm').src) $('#adm').src = '../admin/';
+    if (t === 'quote' && !$('#qt').src) $('#qt').src = 'quote.html';
   });
   document.querySelectorAll('[data-dev]').forEach(b => b.onclick = () => {
     document.querySelectorAll('[data-dev]').forEach(x => x.classList.toggle('on', x === b));
     $('#stage-site').className = 'stage ' + (b.dataset.dev === 'desktop' ? '' : b.dataset.dev);
   });
   $('#reload').onclick = () => {
-    const f = $('#stage-admin').hidden ? $('#site') : $('#adm');
+    const f = !$('#stage-admin').hidden ? $('#adm') : !$('#stage-quote').hidden ? $('#qt') : $('#site');
     if (f === $('#site')) f.src = '../index.html?edit=1&t=' + Date.now(); else f.contentWindow?.location.reload();
   };
   sb.auth.onAuthStateChange(ev => { if (ev === 'SIGNED_OUT') show('login'); });

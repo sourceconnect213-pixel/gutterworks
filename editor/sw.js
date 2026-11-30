@@ -1,9 +1,11 @@
 // A.D. Engineering Main Admin — offline-ready app shell.
 // Pages and scripts: network first (always the newest version), the saved copy only when there is no signal.
 // Never cached: the database / login / photo storage (Supabase) — admin data is always live.
-const CACHE = 'ad-main-admin-v1';
+const CACHE = 'ad-main-admin-v2';
 const SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './icon-maskable-512.png',
-  './apple-touch-icon.png', '../config.js', '../admin/supabase.js', '../admin/logo-mark.png'];
+  './apple-touch-icon.png', '../config.js', '../admin/supabase.js', '../admin/logo-mark.png',
+  './quote.html', './quote.js', './quote-doc.js', './quote-logo.jpg', './quote-title.png', './fonts/ADBonum-Regular.ttf', './fonts/ADBonum-Bold.ttf',
+  '../vendor/jspdf/jspdf.umd.min.js'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
 });
