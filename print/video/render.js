@@ -9,7 +9,7 @@ const { chromium } = require('playwright'); const fs = require('fs'); const path
   await p.evaluate(c => window.setClips(c), clips);
   const DUR = await p.evaluate(() => window.DUR), FPS = 30;
   const times = mode === 'frames' ? [...Array(Math.round(DUR*FPS)).keys()].map(i => i/FPS) : list.split(',').map(Number);
-  for (let i = 0; i < times.length; i++) {
+  for (let i = Number(process.env.START||0); i < times.length; i++) {
     await p.evaluate(t => window.seek(t), times[i]); await p.evaluate(() => window.whenReady());
     await p.screenshot({ path: path.join(out, (mode==='frames' ? 'f'+String(i).padStart(5,'0') : 't'+times[i]) + '.jpg'), type:'jpeg', quality:93 });
     if (i % 150 === 0) console.log(i, '/', times.length);
