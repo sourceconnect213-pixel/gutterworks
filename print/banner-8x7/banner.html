@@ -125,7 +125,7 @@
     for (const k of cells()) if (k[test]) {
       const t = document.createElement('div'); t.className = 'tile';
       Object.assign(t.style, {left:k.x0+'px', top:k.y0+'px', width:(k.x1-k.x0)+'px', height:(k.y1-k.y0)+'px'});
-      const im = new Image(); im.src = 'photos/' + list[i++ % list.length] + '.png'; t.appendChild(im);
+      const im = new Image(); im.src = 'photos/' + list[i++ % list.length] + '.jpg'; t.appendChild(im);
       el.insertBefore(t, el.firstChild);
     }
   }
