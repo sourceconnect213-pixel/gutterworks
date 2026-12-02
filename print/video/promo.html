@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="utf-8">
+<title>A.D. Engineering — promo (1080x1920)</title>
+<!-- Frame-accurate motion graphics: render.js calls window.seek(t) for every frame and screenshots it.
+     Open in a browser with ?play to preview in real time. -->
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@600;800;900&family=Oswald:wght@500;700&family=Inter:wght@600;800&display=swap" rel="stylesheet">
+<style>
+  :root{ --blue:#0b4ea2; --navy:#08275a; --deep:#041a3f; --red:#e31e24; }
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  html,body{ width:1080px; height:1920px; overflow:hidden; background:#000; }
+  body{ font-family:'Noto Sans Sinhala','Inter',sans-serif; color:#fff; }
+  .scene{ position:absolute; inset:0; overflow:hidden; visibility:hidden; }
+  .abs{ position:absolute; }
+  .cover{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .si{ font-family:'Noto Sans Sinhala',sans-serif; }
+  .os{ font-family:'Oswald',sans-serif; }
+  .navybg{ background:radial-gradient(120% 80% at 30% 20%, #0f5cc0 0%, var(--navy) 55%, var(--deep) 100%); }
+  .grid::before{ content:""; position:absolute; inset:0; opacity:.12;
+    background-image:linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px); background-size:60px 60px; }
+
+  /* diagonal band (same as the banner) */
+  .band{ position:absolute; left:-400px; width:2000px; height:150px; transform-origin:center; }
+  .band i{ position:absolute; left:0; right:0; }
+  .band .w1{ top:0; height:150px; background:#fff; }
+  .band .r { top:14px; height:122px; background:var(--red); }
+  .band .w2{ top:26px; height:98px; background:#fff; }
+  .band .b { top:34px; height:82px; background:var(--blue); }
+  .band .txt{ position:absolute; top:34px; height:82px; line-height:82px; left:0; white-space:nowrap;
+    font-family:'Oswald'; font-weight:700; font-size:44px; letter-spacing:5px; color:#fff; }
+
+  /* lower-third label */
+  .lt{ position:absolute; left:0; bottom:300px; }
+  .lt .bar{ position:absolute; left:0; top:0; bottom:0; background:var(--blue); width:0; }
+  .lt .main{ position:relative; display:inline-block; font-weight:900; font-size:72px; line-height:1.3; padding:14px 50px 22px 60px;
+    background:var(--red); color:#fff; box-shadow:0 12px 30px rgba(0,0,0,.45); border-radius:0 22px 22px 0; white-space:nowrap; }
+  .lt .sub{ display:block; margin-top:14px; margin-left:60px; font-family:'Oswald'; font-weight:700; font-size:44px; letter-spacing:6px;
+    color:#fff; text-shadow:0 4px 14px rgba(0,0,0,.8); }
+
+  .bug{ position:absolute; left:40px; top:60px; background:#fff; border-radius:22px; padding:14px 22px; box-shadow:0 10px 30px rgba(0,0,0,.4); }
+  .bug img{ height:110px; display:block; }
+
+  .card{ background:#fff; color:var(--navy); border-radius:34px; box-shadow:0 24px 60px rgba(0,0,0,.45); }
+  .vignette{ position:absolute; inset:0; background:linear-gradient(180deg, rgba(4,26,63,.55) 0%, rgba(4,26,63,0) 25%, rgba(4,26,63,0) 55%, rgba(4,26,63,.85) 100%); }
+</style>
+</head>
+<body>
+
+<!-- A · intro -->
+<section class="scene navybg grid" id="A">
+  <div class="band" id="Aband1" style="top:110px"><i class="w1"></i><i class="r"></i><i class="w2"></i><i class="b"></i></div>
+  <div class="band" id="Aband2" style="top:1700px"><i class="w1"></i><i class="r"></i><i class="w2"></i><i class="b"></i></div>
+  <div class="abs card" id="Alogo" style="left:110px; top:560px; width:860px; padding:50px 60px 40px; text-align:center;">
+    <img src="assets/logo-full.png" style="width:100%; display:block">
+  </div>
+  <div class="abs si" id="Ashop" style="left:0; right:0; top:1150px; text-align:center; font-weight:900; font-size:96px; text-shadow:0 8px 24px rgba(0,0,0,.5)">කුමාරගේ පීලි කඩේ</div>
+  <div class="abs os" id="Atag" style="left:0; right:0; top:1300px; text-align:center; font-weight:700; font-size:40px; letter-spacing:8px; color:#cfe0ff">AMANO GUTTERS · i-PANEL CEILINGS · ROOFING</div>
+</section>
+
+<!-- B · services: four shots -->
+<section class="scene" id="B1"><img class="cover clip" src="assets/gutter-13.jpg" data-clip="rain" data-still="assets/gutter-13.jpg"><div class="vignette"></div>
+  <div class="lt" id="B1lt"><div class="bar"></div><span class="main">අමානෝ වැහිපීලි සවිකිරීම</span><span class="sub">AMANO GUTTER INSTALLATION</span></div></section>
+<section class="scene" id="B2"><img class="cover kb" src="assets/gutter-12.jpg" data-kb="1.08,1.22,-30,10"><img class="cover kb" id="B2b" src="assets/gutter-02.jpg" data-kb="1.2,1.06,20,-10"><div class="vignette"></div>
+  <div class="lt" id="B2lt"><div class="bar"></div><span class="main">වැහිපීලි අලුත්වැඩියාව</span><span class="sub">GUTTER REPAIRS</span></div></section>
+<section class="scene" id="B3"><img class="cover clip" src="assets/ceiling-36.jpg" data-clip="ceil" data-still="assets/ceiling-36.jpg"><div class="vignette"></div>
+  <div class="lt" id="B3lt"><div class="bar"></div><span class="main">පැනල් සිවිලිම්</span><span class="sub">i-PANEL CEILINGS</span></div></section>
+<section class="scene" id="B4"><img class="cover kb" src="assets/gutter-08.jpg" data-kb="1.05,1.2,0,20"><div class="vignette"></div>
+  <div class="lt" id="B4lt"><div class="bar"></div><span class="main">යකඩ වහල</span><span class="sub">IRON ROOFING</span></div></section>
+
+<!-- C · numbers -->
+<section class="scene" id="C"><img class="cover clip" src="assets/gutter-20.jpg" data-clip="sky" data-still="assets/gutter-20.jpg" style="filter:saturate(.9) brightness(.55)">
+  <div class="abs" style="inset:0; background:linear-gradient(180deg, rgba(8,39,90,.75), rgba(4,26,63,.9))"></div>
+  <div class="abs si" id="Ctitle" style="left:0; right:0; top:230px; text-align:center; font-weight:900; font-size:80px">ඇයි අපිව තෝරාගන්නේ?</div>
+  <div class="abs" id="Cstats" style="left:90px; right:90px; top:520px; display:flex; flex-direction:column; gap:90px">
+    <div class="card stat" style="display:flex; align-items:center; gap:40px; padding:40px 50px"><div class="os num" data-to="16" data-suf="+" style="font-size:190px; font-weight:700; color:var(--blue); width:380px; line-height:1">0</div><div><div class="si" style="font-weight:900; font-size:62px; line-height:1.25">අවුරුදු පළපුරුද්ද</div><div class="os" style="font-size:36px; letter-spacing:4px; color:var(--red); font-weight:700">YEARS EXPERIENCE</div></div></div>
+    <div class="card stat" style="display:flex; align-items:center; gap:40px; padding:40px 50px"><div class="os num" data-to="500" data-suf="+" style="font-size:190px; font-weight:700; color:var(--blue); width:380px; line-height:1">0</div><div><div class="si" style="font-weight:900; font-size:62px; line-height:1.25">නිම කළ ව්‍යාපෘති</div><div class="os" style="font-size:36px; letter-spacing:4px; color:var(--red); font-weight:700">PROJECTS DONE</div></div></div>
+    <div class="card stat" style="display:flex; align-items:center; gap:40px; padding:40px 50px; background:var(--red); color:#fff"><div class="os num" data-to="10" data-suf="" style="font-size:190px; font-weight:700; color:#fff; width:380px; line-height:1">0</div><div><div class="si" style="font-weight:900; font-size:62px; line-height:1.25">අවුරුදු වගකීම</div><div class="os" style="font-size:36px; letter-spacing:4px; color:#fff; font-weight:700">YEAR WARRANTY</div></div></div>
+  </div>
+</section>
+
+<!-- D · website -->
+<section class="scene navybg grid" id="D">
+  <div class="abs si" id="Dtitle" style="left:0; right:0; top:120px; text-align:center; font-weight:900; font-size:86px">අපේ වෙබ් අඩවිය</div>
+  <div class="abs os" id="Dsub" style="left:0; right:0; top:250px; text-align:center; font-size:38px; letter-spacing:5px; color:#cfe0ff; font-weight:700">PHOTOS · PRODUCTS · PRICES · QUOTES</div>
+  <div class="abs" id="Dphone" style="left:250px; top:360px; width:580px; height:1180px; border-radius:76px; background:#111; padding:22px; box-shadow:0 40px 90px rgba(0,0,0,.6), inset 0 0 0 4px #333">
+    <div style="position:relative; width:100%; height:100%; border-radius:56px; overflow:hidden; background:#fff">
+      <img class="cover dshot" src="assets/site-home.png" style="object-position:top">
+      <img class="cover dshot" src="assets/site-projects.png" style="object-position:top">
+      <img class="cover dshot" src="assets/site-shop.png" style="object-position:top">
+      <img class="cover dshot" src="assets/site-contact.png" style="object-position:top">
+      <div style="position:absolute; left:50%; top:14px; width:150px; height:36px; margin-left:-75px; border-radius:20px; background:#111"></div>
+    </div>
+  </div>
+  <div class="abs" id="Durl" style="left:60px; right:60px; top:1610px; text-align:center">
+    <div class="card os" style="display:inline-block; padding:22px 40px; font-size:40px; font-weight:700; letter-spacing:.5px; color:var(--blue); border:5px solid var(--red)">sourceconnect213-pixel.github.io/gutterworks</div>
+  </div>
+  <div class="abs" id="Dhand" style="left:700px; top:1100px; width:90px; height:90px; border-radius:50%; background:rgba(255,255,255,.35); box-shadow:0 0 0 10px rgba(255,255,255,.15)"></div>
+</section>
+
+<!-- E · branches -->
+<section class="scene" id="E" style="background:#eef3fa">
+  <svg class="abs" id="Emap" viewBox="0 0 1080 1920" style="inset:0; width:1080px; height:1920px">
+    <defs><pattern id="g" width="60" height="60" patternUnits="userSpaceOnUse"><path d="M60 0H0V60" fill="none" stroke="#d5deea" stroke-width="2"/></pattern></defs>
+    <rect width="1080" height="1920" fill="url(#g)"/>
+    <path d="M-50 1000 C 200 900, 400 1150, 640 980 S 1000 760, 1150 820" fill="none" stroke="#fff" stroke-width="46"/>
+    <path d="M-50 1000 C 200 900, 400 1150, 640 980 S 1000 760, 1150 820" fill="none" stroke="#f5c542" stroke-width="22"/>
+    <path d="M300 -50 C 330 400, 250 700, 330 1060 S 420 1600, 380 2000" fill="none" stroke="#fff" stroke-width="34"/>
+    <path d="M820 -50 C 760 300, 860 520, 760 760 S 700 1400, 860 2000" fill="none" stroke="#fff" stroke-width="34"/>
+    <path id="Eroute" d="M330 1060 C 420 900, 560 860, 640 820 S 740 700, 760 640" fill="none" stroke="#0b4ea2" stroke-width="14" stroke-dasharray="30 22" stroke-linecap="round"/>
+  </svg>
+  <div class="abs si" id="Etitle" style="left:0; right:0; top:110px; text-align:center; font-weight:900; font-size:88px; color:var(--navy)">අපේ ශාඛා</div>
+  <div class="abs os" id="Esub" style="left:0; right:0; top:240px; text-align:center; font-size:40px; letter-spacing:6px; color:var(--red); font-weight:700">2 SHOPS TO SERVE YOU</div>
+  <div class="abs pin" id="Epin1" style="left:270px; top:900px"><svg width="120" height="160" viewBox="0 0 24 32"><path d="M12 0C5.4 0 0 5.4 0 12c0 9 12 20 12 20s12-11 12-20C24 5.4 18.6 0 12 0z" fill="#e31e24"/><circle cx="12" cy="12" r="5" fill="#fff"/></svg></div>
+  <div class="abs pin" id="Epin2" style="left:700px; top:480px"><svg width="120" height="160" viewBox="0 0 24 32"><path d="M12 0C5.4 0 0 5.4 0 12c0 9 12 20 12 20s12-11 12-20C24 5.4 18.6 0 12 0z" fill="#0b4ea2"/><circle cx="12" cy="12" r="5" fill="#fff"/></svg></div>
+  <div class="abs card" id="Ecard1" style="left:60px; right:60px; top:1270px; padding:34px 44px; border-left:18px solid var(--red)">
+    <div class="os" style="font-size:34px; letter-spacing:5px; color:var(--red); font-weight:700">MAIN SHOP · ප්‍රධාන කඩය</div>
+    <div class="si" style="font-size:72px; font-weight:900; line-height:1.3">උඩුගම්පොල</div>
+    <div style="font-size:38px; font-weight:700; color:#41506a">Weediyawatta Junction, Udugampola</div>
+  </div>
+  <div class="abs card" id="Ecard2" style="left:60px; right:60px; top:1560px; padding:34px 44px; border-left:18px solid var(--blue)">
+    <div class="os" style="font-size:34px; letter-spacing:5px; color:var(--blue); font-weight:700">BRANCH · ශාඛාව</div>
+    <div class="si" style="font-size:72px; font-weight:900; line-height:1.3">මිනුවන්ගොඩ</div>
+    <div style="font-size:38px; font-weight:700; color:#41506a">Airport Road, Unnaruwa, Minuwangoda</div>
+  </div>
+</section>
+
+<!-- F · call to action -->
+<section class="scene navybg grid" id="F">
+  <div class="band" id="Fband" style="top:120px"><i class="w1"></i><i class="r"></i><i class="w2"></i><i class="b"></i>
+    <div class="txt" id="Fbandtxt">A.D. ENGINEERING ★ AMANO GUTTERS ★ i-PANEL CEILINGS ★ UDUGAMPOLA ★ MINUWANGODA ★ A.D. ENGINEERING ★ AMANO GUTTERS ★ i-PANEL CEILINGS ★</div></div>
+  <div class="abs si" id="Ffree" style="left:0; right:0; top:400px; text-align:center; font-weight:800; font-size:56px; color:#cfe0ff">නොමිලේ ඇස්තමේන්තුවක් සඳහා</div>
+  <div class="abs si" id="Fcall" style="left:0; right:0; top:480px; text-align:center; font-weight:900; font-size:130px; text-shadow:0 10px 30px rgba(0,0,0,.5)">අදම අමතන්න</div>
+  <div class="abs card" id="Fnum" style="left:70px; right:70px; top:760px; padding:40px 30px 46px; text-align:center; border:8px solid var(--red)">
+    <div class="os" style="font-size:36px; letter-spacing:6px; color:var(--red); font-weight:700">CALL · WHATSAPP</div>
+    <div class="os" style="font-size:150px; font-weight:700; line-height:1.1; color:var(--navy); white-space:nowrap"><span class="dg" id="g1">076</span> <span class="dg" id="g2">449</span> <span class="dg" id="g3">3749</span></div>
+  </div>
+  <div class="abs" id="Fnum2" style="left:0; right:0; top:1150px; text-align:center">
+    <div class="os" style="display:inline-block; font-size:40px; letter-spacing:4px; color:#cfe0ff; font-weight:700">OWNER · A.D.S.J. KUMARA</div>
+    <div class="os" style="font-size:96px; font-weight:700; line-height:1.15">075 535 0030</div>
+  </div>
+  <div class="abs" id="Fwa" style="left:0; right:0; top:1420px; text-align:center">
+    <span style="display:inline-flex; align-items:center; gap:18px; background:#25d366; color:#fff; padding:18px 44px; border-radius:60px; font-weight:800; font-size:46px; box-shadow:0 14px 34px rgba(0,0,0,.35)">
+      <svg width="58" height="58" viewBox="0 0 24 24"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg>
+      WhatsApp · 076 449 3749</span>
+  </div>
+  <div class="abs card" id="Flogo" style="left:240px; top:1590px; width:600px; padding:24px 34px; text-align:center"><img src="assets/logo-full.png" style="width:100%; display:block"></div>
+</section>
+
+<div class="bug" id="bug"><img src="assets/logo-mark.png"></div>
+<div class="abs" id="flash" style="inset:0; background:#fff; opacity:0; pointer-events:none"></div>
+
+<script>
+// ---------- timeline (seconds) ----------
+const T = { A:[0,5.0], B1:[5.0,7.9], B2:[7.9,11.6], B3:[11.6,14.0], B4:[14.0,16.2], C:[16.2,25.6], D:[25.6,32.2], E:[32.2,41.8], F:[41.8,59.5] };
+const DUR = 59.5, FPS = 30;
+const CLIPS = { rain:{dir:'clips/rain', n:0}, ceil:{dir:'clips/ceil', n:0}, sky:{dir:'clips/sky', n:0} };
+
+// ---------- helpers ----------
+const $ = id => document.getElementById(id);
+const clamp = (v,a=0,b=1) => Math.min(b, Math.max(a, v));
+const lerp = (a,b,p) => a + (b-a)*p;
+const prog = (t,a,b) => clamp((t-a)/(b-a));
+const easeOut = p => 1 - Math.pow(1-p, 3);
+const easeInOut = p => p<.5 ? 4*p*p*p : 1 - Math.pow(-2*p+2,3)/2;
+const backOut = p => { const c1=1.70158, c3=c1+1; return 1 + c3*Math.pow(p-1,3) + c1*Math.pow(p-1,2); };
+const css = (el, o) => Object.assign(el.style, o);
+function inOut(t, a, b, fi=.35, fo=.35){ return Math.min(easeOut(prog(t,a,a+fi)), 1 - easeOut(prog(t,b-fo,b))); }
+
+function showScenes(t){
+  for (const [id,[a,b]] of Object.entries(T)){
+    const el = $(id), on = t >= a - 0.001 && t < b + 0.4;   // 0.4 s overlap for transitions
+    el.style.visibility = on ? 'visible' : 'hidden';
+    // wipe transition: each scene after A enters with a diagonal clip reveal
+    if (id !== 'A'){ const p = easeInOut(prog(t, a, a+0.45)); const x = lerp(-60, 160, p);
+      el.style.clipPath = p >= 1 ? 'none' : `polygon(0 0, ${x}% 0, ${x-60}% 100%, 0 100%)`; }
+    el.style.zIndex = Math.round(a*10);
+  }
+}
+function clipFrame(img, t, a, b){
+  const c = CLIPS[img.dataset.clip];
+  if (!c.n){ if (img.dataset.src !== img.dataset.still){ img.src = img.dataset.still; img.dataset.src = img.dataset.still; }
+    const p = prog(t,a,b); img.style.transform = `scale(${lerp(1.05,1.2,p)})`; return; }
+  const rate = Math.min(1, (c.n/FPS) / (b-a));               // stretch short clips over long shots
+  const i = clamp(Math.floor((t-a)*FPS*rate), 0, c.n-1) + 1;
+  const src = `${c.dir}/f${String(i).padStart(4,'0')}.jpg`;
+  if (img.dataset.src !== src){ img.src = src; img.dataset.src = src; }
+  img.style.transform = 'scale(1.02)';
+}
+function kb(img, t, a, b){ const [s0,s1,x,y] = img.dataset.kb.split(',').map(Number); const p = prog(t,a,b);
+  img.style.transform = `scale(${lerp(s0,s1,p)}) translate(${x*p}px, ${y*p}px)`; }
+function lowerThird(el, t, a, b){
+  const p = easeOut(prog(t, a+0.25, a+0.75)), q = easeInOut(prog(t, b-0.35, b));
+  const main = el.querySelector('.main'), sub = el.querySelector('.sub'), bar = el.querySelector('.bar');
+  css(bar, {width: (p<1? lerp(0,1080,p) : lerp(1080,0,easeOut(prog(t,a+0.75,a+1.1))))+'px'});
+  css(main, {transform:`translateX(${lerp(-1100,0,p) - 1100*q}px)`});
+  css(sub, {opacity: easeOut(prog(t,a+0.7,a+1.1)) * (1-q), transform:`translateY(${lerp(30,0,easeOut(prog(t,a+0.7,a+1.1)))}px)`});
+}
+
+// ---------- main ----------
+window.seek = function(t){
+  showScenes(t);
+
+  // A · intro
+  { const [a] = T.A;
+    css($('Aband1'), {transform:`rotate(-41deg) translateX(${lerp(-1800,0,easeOut(prog(t,a+.1,a+.9)))}px)`});
+    css($('Aband2'), {transform:`rotate(-41deg) translateX(${lerp(1800,0,easeOut(prog(t,a+.25,a+1.05)))}px)`});
+    const s = backOut(prog(t,a+.6,a+1.4)); css($('Alogo'), {transform:`scale(${lerp(.3,1,s)})`, opacity:prog(t,a+.6,a+.9)});
+    css($('Ashop'), {opacity:easeOut(prog(t,a+2.1,a+2.6)), transform:`translateY(${lerp(60,0,easeOut(prog(t,a+2.1,a+2.7)))}px)`});
+    css($('Atag'), {opacity:easeOut(prog(t,a+2.8,a+3.4))});
+    const z = easeInOut(prog(t, 4.6, 5.2)); css($('A'), {transform:`scale(${1+z*.25})`, opacity:1-z*.6});
+  }
+  // B · services
+  for (const id of ['B1','B2','B3','B4']){ const [a,b] = T[id], sc = $(id);
+    sc.querySelectorAll('img.clip').forEach(img => clipFrame(img, t, a, b+.4));
+    sc.querySelectorAll('img.kb').forEach(img => kb(img, t, a, b+.4));
+    lowerThird($(id+'lt'), t, a, b);
+  }
+  css($('B2b'), {opacity: easeInOut(prog(t, 9.6, 10.1))});
+
+  // C · numbers (synced to the voice: 16 → 500 → 10)
+  { const [a,b] = T.C; $('C').querySelectorAll('img.clip').forEach(img => clipFrame(img, t, a, b+.4));
+    css($('Ctitle'), {opacity:easeOut(prog(t,a+.3,a+.8)), transform:`translateY(${lerp(-40,0,easeOut(prog(t,a+.3,a+.9)))}px)`});
+    const starts = [16.45, 19.95, 22.95];
+    [...$('C').querySelectorAll('.stat')].forEach((el,i) => { const s0 = starts[i], p = backOut(prog(t,s0,s0+.6));
+      css(el, {opacity:prog(t,s0,s0+.25), transform:`translateX(${lerp(i%2? 900:-900, 0, p)}px)`});
+      const n = el.querySelector('.num'), to = +n.dataset.to; n.textContent = Math.round(to*easeOut(prog(t,s0+.1,s0+1.3))) + (prog(t,s0+.1,s0+1.3)>=1 ? n.dataset.suf : ''); });
+  }
+  // D · website
+  { const [a,b] = T.D;
+    css($('Dtitle'), {opacity:easeOut(prog(t,a+.3,a+.8))}); css($('Dsub'), {opacity:easeOut(prog(t,a+.6,a+1.1))});
+    const p = backOut(prog(t,a+.3,a+1.1)); css($('Dphone'), {transform:`translateY(${lerp(1400,0,p)}px) rotate(${lerp(8,0,p)}deg)`});
+    const shots = [...document.querySelectorAll('.dshot')], seg = (b-a-1.2)/shots.length;
+    shots.forEach((im,i) => { const s0 = a+1.2+i*seg; const q = i===0 ? 1 : easeInOut(prog(t,s0-.3,s0+.2));
+      css(im, {transform:`translateX(${(1-q)*100}%)`, zIndex:i}); });
+    const tap = (t-a-1.2) % seg; css($('Dhand'), {opacity: t>a+1.2 ? clamp(1-Math.abs(tap-seg+.4)*3) : 0, transform:`scale(${lerp(1.4,.8,clamp((tap-seg+.7)*2))})`});
+    css($('Durl'), {opacity:easeOut(prog(t,a+1.5,a+2)), transform:`scale(${lerp(.8,1,backOut(prog(t,a+1.5,a+2.1)))})`});
+  }
+  // E · branches (main shop when "Udugampola" is said, branch with "Minuwangoda")
+  { const [a,b] = T.E;
+    css($('Etitle'), {opacity:easeOut(prog(t,a+.3,a+.8))}); css($('Esub'), {opacity:easeOut(prog(t,a+.6,a+1.1))});
+    const p1 = 33.5, p2 = 37.7;
+    css($('Epin1'), {transform:`translateY(${lerp(-900,0,backOut(prog(t,p1,p1+.6)))}px)`, opacity:prog(t,p1,p1+.1)});
+    css($('Epin2'), {transform:`translateY(${lerp(-900,0,backOut(prog(t,p2,p2+.6)))}px)`, opacity:prog(t,p2,p2+.1)});
+    const r = $('Eroute'), L = 900; r.style.strokeDashoffset = 0; r.style.opacity = easeOut(prog(t,p2+.5,p2+1.6));
+    css($('Ecard1'), {transform:`translateX(${lerp(-1100,0,backOut(prog(t,p1+.2,p1+.9)))}px)`});
+    css($('Ecard2'), {transform:`translateX(${lerp(1100,0,backOut(prog(t,p2+.2,p2+.9)))}px)`});
+    const z = prog(t,a,b); css($('Emap'), {transform:`scale(${lerp(1.15,1,easeOut(z))})`});
+  }
+  // F · call to action (digit groups appear as the voice reads them)
+  { const [a,b] = T.F;
+    css($('Fband'), {transform:`rotate(-6deg) translateX(${lerp(-2200,0,easeOut(prog(t,a+.1,a+.9)))}px)`});
+    css($('Fbandtxt'), {transform:`translateX(${-((t-a)*90)%900}px)`});
+    css($('Ffree'), {opacity:easeOut(prog(t,a+.3,a+.8))});
+    css($('Fcall'), {opacity:prog(t,a+2.4,a+2.7), transform:`scale(${lerp(1.6,1,backOut(prog(t,a+2.4,a+3.0)))})`});
+    css($('Fnum'), {opacity:prog(t,a+4.2,a+4.5), transform:`translateY(${lerp(200,0,backOut(prog(t,a+4.2,a+4.9)))}px)`});
+    const g = [[47.1,'g1'],[49.4,'g2'],[52.5,'g3']];
+    g.forEach(([s0,id]) => { const p = backOut(prog(t,s0,s0+.5)); css($(id), {display:'inline-block', opacity:prog(t,s0,s0+.15), transform:`translateY(${lerp(80,0,p)}px) scale(${lerp(.6,1,p)})`});
+      $(id).style.color = (t>s0 && t<s0+1.2) ? 'var(--red)' : 'var(--navy)'; });
+    css($('Fnum2'), {opacity:easeOut(prog(t,54.2,54.7))});
+    css($('Fwa'), {opacity:easeOut(prog(t,55.4,55.9)), transform:`scale(${lerp(.7,1,backOut(prog(t,55.4,56.0)))})`});
+    css($('Flogo'), {opacity:easeOut(prog(t,56.4,56.9)), transform:`translateY(${lerp(120,0,easeOut(prog(t,56.4,57.0)))}px)`});
+  }
+  // logo bug on content scenes
+  css($('bug'), {opacity: (t>5.3 && t<41.6) ? Math.min(easeOut(prog(t,5.3,5.8)), 1-prog(t,41.2,41.6)) : 0});
+  // white flash between intro and first shot
+  css($('flash'), {opacity: clamp(1 - Math.abs(t-5.0)*5) * .8});
+};
+
+// image readiness for the renderer
+window.whenReady = async () => { await document.fonts.ready;
+  await Promise.all([...document.images].filter(i=>i.src).map(i => i.complete ? i.decode().catch(()=>{}) : new Promise(r => { i.onload = i.onerror = r; }))); };
+window.setClips = c => { for (const k in c) CLIPS[k].n = c[k]; };
+window.DUR = DUR; window.FPS = FPS;
+
+if (location.search.includes('play')){ const t0 = performance.now(); (function f(){ const t = (performance.now()-t0)/1000 % DUR; seek(t); requestAnimationFrame(f); })(); }
+else seek(0);
+</script>
+</body>
+</html>
