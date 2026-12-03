@@ -66,20 +66,16 @@
 <section class="layer" id="ceiling"><div class="shade"></div></section>
 <section class="layer" id="gutter"><div class="shade"></div></section>
 
-<!-- curved ribbon along the split (top-right of the photo area → bottom-left corner) -->
 <section class="layer" id="band">
-  <svg viewBox="0 0 960 840">
+  <!-- blue & white water swoosh along the split. Shapes are vector (built in JS below); the water inside is an
+       ElevenLabs-generated texture (assets/water.jpg, mirrored 2x2 tile so it repeats without seams, 5440 px per 54 in = 100 DPI at print size). -->
+  <svg viewBox="0 0 960 840" id="swoosh">
     <defs>
-      <path id="curve" d="M 1000 224 C 600 250, 470 800, -40 852"/>
-      <filter id="sh" x="-10%" y="-10%" width="120%" height="120%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#000" flood-opacity=".35"/></filter>
+      <pattern id="water" patternUnits="userSpaceOnUse" x="0" y="0" width="544" height="307.2" patternTransform="rotate(-48 480 540)">
+        <image href="assets/water.jpg" width="544" height="307.2" preserveAspectRatio="xMidYMid slice"/></pattern>
+      <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity=".2"/></linearGradient>
+      <filter id="sh" x="-10%" y="-10%" width="120%" height="120%"><feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#04163a" flood-opacity=".5"/></filter>
     </defs>
-    <g fill="none" stroke-linecap="round" filter="url(#sh)">
-      <use href="#curve" stroke="#fff" stroke-width="46"/>
-      <use href="#curve" stroke="#e31e24" stroke-width="34"/>
-      <use href="#curve" stroke="#fff" stroke-width="24"/>
-      <use href="#curve" stroke="#0b4ea2" stroke-width="18"/>
-    </g>
-    <use href="#curve" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="0.1 13" stroke-linecap="round"/>
   </svg>
 </section>
 
@@ -129,9 +125,33 @@
   fill('ceiling', CEIL, 'ceil');
   fill('gutter',  GUT,  'gut');
 
+  // ---- swoosh: tapered ribbons laid along the split curve ----
+  (function(){
+    const NS='http://www.w3.org/2000/svg', svg=document.getElementById('swoosh');
+    const P=[1010,222, 600,250, 470,800, -50,856];            // same curve as the photo split, run past both edges
+    const pt=t=>[bez(P[0],P[2],P[4],P[6],t), bez(P[1],P[3],P[5],P[7],t)];
+    const N=300, S=[]; for(let i=0;i<=N;i++){ const t=i/N, a=pt(Math.max(0,t-1e-3)), b=pt(Math.min(1,t+1e-3)), l=Math.hypot(b[0]-a[0],b[1]-a[1]);
+      S.push({t, p:pt(t), n:[(b[1]-a[1])/l, -(b[0]-a[0])/l]}); }     // n points to the gutter (lower-right) side
+    const f=v=>v.toFixed(2);
+    const ribbon=(off,w)=>{ const A=[],B=[]; for(const s of S){ const o=off(s.t), h=w(s.t)/2;
+      A.push(f(s.p[0]+s.n[0]*(o+h))+' '+f(s.p[1]+s.n[1]*(o+h))); B.push(f(s.p[0]+s.n[0]*(o-h))+' '+f(s.p[1]+s.n[1]*(o-h))); }
+      return 'M'+A.join(' L')+' L'+B.reverse().join(' L')+' Z'; };
+    const bell=(t,k=.9)=>Math.pow(Math.sin(Math.PI*t),k);
+    const add=(d,at,parent=svg)=>{ const e=document.createElementNS(NS,'path'); e.setAttribute('d',d); for(const k in at) e.setAttribute(k,at[k]); parent.appendChild(e); return e; };
+    const g=document.createElementNS(NS,'g'); g.setAttribute('filter','url(#sh)'); svg.appendChild(g);
+    add(ribbon(t=>0,            t=>16+104*bell(t)),     {fill:'#fff'}, g);            // white body
+    add(ribbon(t=>-12*bell(t),  t=>6+66*bell(t)),       {fill:'#08275a'});            // deep navy wave
+    add(ribbon(t=>6*bell(t),    t=>4+50*bell(t,1.1)),   {fill:'url(#water)'});        // ElevenLabs water
+    add(ribbon(t=>6*bell(t),    t=>4+50*bell(t,1.1)),   {fill:'#0b4ea2','fill-opacity':'.32'});
+    add(ribbon(t=>-16*bell(t),  t=>1+7*bell(t,1.3)),    {fill:'url(#gloss)'});        // glossy highlight
+    add(ribbon(t=>43*bell(t),   t=>2+10*bell(t,1.2)),   {fill:'#2f9be8'});            // sky-blue wave on the gutter side
+    add(ribbon(t=>-43*bell(t),  t=>1+5*bell(t,1.2)),    {fill:'#0b4ea2'});            // thin blue wave on the ceiling side
+  })();
+
   const only = new URLSearchParams(location.search).get('only');
   if (only) { document.body.classList.add('only'); document.getElementById(only).classList.add('show'); }
-  window.READY = Promise.all([document.fonts.ready, ...[...document.images].map(i => i.decode().catch(()=>{}))]);
+  const WATER = new Image(); WATER.src = 'assets/water.jpg';
+  window.READY = Promise.all([document.fonts.ready, WATER.decode().catch(()=>{}), ...[...document.images].map(i => i.decode().catch(()=>{}))]);
 </script>
 </body>
 </html>
