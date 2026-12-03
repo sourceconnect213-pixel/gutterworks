@@ -67,12 +67,10 @@
 <section class="layer" id="gutter"><div class="shade"></div></section>
 
 <section class="layer" id="band">
-  <!-- blue & white water swoosh along the split. Shapes are vector (built in JS below); the water inside is an
-       ElevenLabs-generated texture (assets/water.jpg, mirrored 2x2 tile so it repeats without seams, 5440 px per 54 in = 100 DPI at print size). -->
+  <!-- red & white swoosh along the split. All vector (built in JS below), so it stays sharp at any print size. -->
   <svg viewBox="0 0 960 840" id="swoosh">
     <defs>
-      <pattern id="water" patternUnits="userSpaceOnUse" x="0" y="0" width="544" height="307.2" patternTransform="rotate(-48 480 540)">
-        <image href="assets/water.jpg" width="544" height="307.2" preserveAspectRatio="xMidYMid slice"/></pattern>
+      <linearGradient id="red" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff3a40"/><stop offset=".5" stop-color="#e31e24"/><stop offset="1" stop-color="#b3141a"/></linearGradient>
       <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity=".2"/></linearGradient>
       <filter id="sh" x="-10%" y="-10%" width="120%" height="120%"><feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#04163a" flood-opacity=".5"/></filter>
     </defs>
@@ -139,19 +137,17 @@
     const bell=(t,k=.9)=>Math.pow(Math.sin(Math.PI*t),k);
     const add=(d,at,parent=svg)=>{ const e=document.createElementNS(NS,'path'); e.setAttribute('d',d); for(const k in at) e.setAttribute(k,at[k]); parent.appendChild(e); return e; };
     const g=document.createElementNS(NS,'g'); g.setAttribute('filter','url(#sh)'); svg.appendChild(g);
-    add(ribbon(t=>0,            t=>16+104*bell(t)),     {fill:'#fff'}, g);            // white body
-    add(ribbon(t=>-12*bell(t),  t=>6+66*bell(t)),       {fill:'#08275a'});            // deep navy wave
-    add(ribbon(t=>6*bell(t),    t=>4+50*bell(t,1.1)),   {fill:'url(#water)'});        // ElevenLabs water
-    add(ribbon(t=>6*bell(t),    t=>4+50*bell(t,1.1)),   {fill:'#0b4ea2','fill-opacity':'.32'});
-    add(ribbon(t=>-16*bell(t),  t=>1+7*bell(t,1.3)),    {fill:'url(#gloss)'});        // glossy highlight
-    add(ribbon(t=>43*bell(t),   t=>2+10*bell(t,1.2)),   {fill:'#2f9be8'});            // sky-blue wave on the gutter side
-    add(ribbon(t=>-43*bell(t),  t=>1+5*bell(t,1.2)),    {fill:'#0b4ea2'});            // thin blue wave on the ceiling side
+    add(ribbon(t=>0,            t=>10+58*bell(t)),      {fill:'#fff'}, g);            // white body
+    add(ribbon(t=>-6*bell(t),   t=>4+36*bell(t)),       {fill:'#8e0f14'});            // dark red wave
+    add(ribbon(t=>3*bell(t),    t=>3+28*bell(t,1.1)),   {fill:'url(#red)'});          // red wave
+    add(ribbon(t=>-8*bell(t),   t=>1+4*bell(t,1.3)),    {fill:'url(#gloss)'});        // glossy highlight
+    add(ribbon(t=>23*bell(t),   t=>1.5+5*bell(t,1.2)),  {fill:'#e31e24'});            // thin red line on the gutter side
+    add(ribbon(t=>-23*bell(t),  t=>1+3*bell(t,1.2)),    {fill:'#8e0f14'});            // thin dark red line on the ceiling side
   })();
 
   const only = new URLSearchParams(location.search).get('only');
   if (only) { document.body.classList.add('only'); document.getElementById(only).classList.add('show'); }
-  const WATER = new Image(); WATER.src = 'assets/water.jpg';
-  window.READY = Promise.all([document.fonts.ready, WATER.decode().catch(()=>{}), ...[...document.images].map(i => i.decode().catch(()=>{}))]);
+  window.READY = Promise.all([document.fonts.ready, ...[...document.images].map(i => i.decode().catch(()=>{}))]);
 </script>
 </body>
 </html>
