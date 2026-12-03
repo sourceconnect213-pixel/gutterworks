@@ -22,5 +22,10 @@ for key, name in names:
     if not box:
         continue
     psd.append(PixelLayer.frompil(im.crop(box), psd, name, box[1], box[0], compression=Compression.RLE))
+# 100 pixels per inch → Photoshop shows the document as exactly 96 x 84 inches (8 x 7 ft)
+from psd_tools.constants import Resource
+from psd_tools.psd.image_resources import ImageResource, ResoulutionInfo
+res = ResoulutionInfo(horizontal=100 << 16, horizontal_unit=1, width_unit=1, vertical=100 << 16, vertical_unit=1, height_unit=1)
+psd.image_resources[Resource.RESOLUTION_INFO] = ImageResource(key=Resource.RESOLUTION_INFO.value, data=res)
 psd.save(os.path.join(out, 'AD-Engineering-banner-8x7ft.psd'))
 print('PSD', W, H, len(list(psd)), 'layers')
