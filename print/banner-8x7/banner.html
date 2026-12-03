@@ -5,13 +5,13 @@
 <title>A.D. Engineering — 8 x 7 ft banner</title>
 <!--
   8 ft x 7 ft print banner. 1 CSS px = 0.1 inch (page is 960 x 840 px).
-  Rendered by render.js at 10x → 9600 x 8400 px = 100 DPI at full size.
+  Rendered by render.js at 10x (9600 x 8400 = 100 DPI, used for the PSD) and 15x (14400 x 12600 = 150 DPI, the JPG/PNG).
   ?only=<layer id> shows a single layer on a transparent page (used to build the PSD layers).
 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@600;800;900&family=Oswald:wght@500;700&family=Inter:wght@600;800&display=swap" rel="stylesheet">
 <style>
-  :root{ --blue:#0b4ea2; --navy:#08275a; --red:#e31e24; --W:960px; --H:840px; --FOOT:604px; }
+  :root{ --blue:#0b4ea2; --navy:#08275a; --red:#e31e24; --W:960px; --H:840px; --HEAD:236px; }
   *{ box-sizing:border-box; margin:0; padding:0; }
   html,body{ width:var(--W); height:var(--H); overflow:hidden; }
   body{ background:#fff; font-family:'Noto Sans Sinhala','Inter',sans-serif; }
@@ -20,9 +20,9 @@
   body.only .layer{ display:none; }
   body.only .layer.show{ display:block; }
 
-  /* photo halves — the split runs from the top-right corner to the bottom-left corner */
-  #ceiling{ clip-path:polygon(0 0, 100% 0, 0 100%); }
-  #gutter { clip-path:polygon(100% 0, 100% 100%, 0 100%); }
+  /* photo halves — below the header, split from the top-right corner to the bottom-left corner */
+  #ceiling{ clip-path:path('M 0 236 L 960 236 C 600 250, 470 800, 0 840 Z'); }
+  #gutter { clip-path:path('M 960 236 C 600 250, 470 800, 0 840 L 960 840 Z'); }
   .tile{ position:absolute; overflow:hidden; background:#ddd; }
   .tile img{ width:100%; height:100%; object-fit:cover; display:block; }
   .tile::after{ content:""; position:absolute; inset:0; box-shadow:inset 0 0 0 3px #fff; }
@@ -32,34 +32,28 @@
 
   svg{ position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
 
-  /* logo card */
-  #logo .card{ position:absolute; left:26px; top:24px; width:300px; padding:16px 20px 12px; background:#fff;
-    border-radius:16px; box-shadow:0 6px 18px rgba(0,0,0,.35); text-align:center; }
-  #logo img{ width:100%; display:block; }
-  #logo .shop{ margin-top:6px; font-weight:800; font-size:21px; color:var(--navy); letter-spacing:.2px; }
-
   /* section labels */
   .tag{ position:absolute; display:flex; flex-direction:column; align-items:flex-start; }
   .tag .si{ font-weight:900; font-size:50px; line-height:1.25; color:#fff; padding:4px 22px 8px; border-radius:12px;
     background:var(--blue); box-shadow:0 6px 16px rgba(0,0,0,.35); border:4px solid #fff; }
   .tag .en{ margin-top:8px; font-family:'Oswald',sans-serif; font-weight:700; font-size:24px; letter-spacing:3px;
     color:#fff; background:var(--red); padding:2px 14px; border-radius:8px; box-shadow:0 4px 12px rgba(0,0,0,.3); }
-  #tagCeiling{ left:26px; top:290px; }
-  #tagGutter { right:26px; top:420px; align-items:flex-end; }
+  #tagCeiling{ left:26px; top:268px; }
+  #tagGutter { right:26px; bottom:30px; align-items:flex-end; }
   #tagGutter .si{ background:var(--red); }
   #tagGutter .en{ background:var(--blue); }
 
-  /* footer */
-  #footer .bar{ position:absolute; left:0; right:0; top:var(--FOOT); bottom:0;
-    background:linear-gradient(180deg, #0d58b5 0%, var(--blue) 40%, var(--navy) 100%); }
-  #footer .bar::before{ content:""; position:absolute; left:0; right:0; top:-12px; height:12px; background:var(--red); }
-  #footer .bar::after{ content:""; position:absolute; left:0; right:0; top:-16px; height:4px; background:#fff; }
-  #footer .title{ position:absolute; left:0; right:0; top:calc(var(--FOOT) + 6px); text-align:center; color:#fff; font-weight:900;
-    font-size:78px; line-height:1.35; letter-spacing:1px; text-shadow:0 4px 10px rgba(0,0,0,.4); white-space:nowrap; }
-  #footer .sub{ position:absolute; left:26px; bottom:20px; width:280px; color:#dfe9ff; font-weight:700; font-size:19px; line-height:1.45; }
+  /* header (was the footer — moved to the top) */
+  #footer .bar{ position:absolute; left:0; right:0; top:0; height:var(--HEAD);
+    background:linear-gradient(180deg, #0d58b5 0%, var(--blue) 45%, var(--navy) 100%); }
+  #footer .bar::before{ content:""; position:absolute; left:0; right:0; bottom:-12px; height:12px; background:var(--red); }
+  #footer .bar::after{ content:""; position:absolute; left:0; right:0; bottom:-16px; height:4px; background:#fff; }
+  #footer .title{ position:absolute; left:0; right:0; top:2px; text-align:center; color:#fff; font-weight:900;
+    font-size:80px; line-height:1.35; letter-spacing:1px; text-shadow:0 4px 10px rgba(0,0,0,.4); white-space:nowrap; }
+  #footer .sub{ position:absolute; left:26px; top:142px; width:280px; color:#dfe9ff; font-weight:700; font-size:19px; line-height:1.45; }
   #footer .sub b{ color:#fff; font-family:'Oswald',sans-serif; letter-spacing:1.5px; font-size:27px; }
   #footer .sub i{ font-style:normal; display:inline-block; width:12px; height:12px; border-radius:50%; background:var(--red); margin-right:8px; box-shadow:0 0 0 2px #fff; }
-  #footer .phones{ position:absolute; right:22px; bottom:14px; height:84px; background:#fff; border-radius:42px;
+  #footer .phones{ position:absolute; right:22px; top:136px; height:84px; background:#fff; border-radius:42px;
     box-shadow:0 6px 18px rgba(0,0,0,.4); display:flex; align-items:center; padding:0 26px 0 12px; gap:12px; border:4px solid var(--red); white-space:nowrap; }
   #footer .ph{ display:flex; align-items:center; gap:8px; }
   #footer .ph svg{ position:static; width:54px; height:54px; flex:none; }
@@ -72,22 +66,21 @@
 <section class="layer" id="ceiling"><div class="shade"></div></section>
 <section class="layer" id="gutter"><div class="shade"></div></section>
 
-<!-- the diagonal band, top-right corner → bottom-left corner -->
+<!-- curved ribbon along the split (top-right of the photo area → bottom-left corner) -->
 <section class="layer" id="band">
   <svg viewBox="0 0 960 840">
-    <defs><path id="diag" d="M -40 875 L 1000 -35"/></defs>
-    <line x1="1000" y1="-35" x2="-40" y2="875" stroke="#fff" stroke-width="64"/>
-    <line x1="1000" y1="-35" x2="-40" y2="875" stroke="#e31e24" stroke-width="50"/>
-    <line x1="1000" y1="-35" x2="-40" y2="875" stroke="#fff" stroke-width="42"/>
-    <line x1="1000" y1="-35" x2="-40" y2="875" stroke="#0b4ea2" stroke-width="36"/>
-    <text font-family="Oswald, sans-serif" font-weight="700" font-size="21" fill="#fff" letter-spacing="3" dy="7.5">
-      <textPath href="#diag" startOffset="4%">A.D. ENGINEERING ★ AMANO GUTTERS ★ i-PANEL CEILINGS ★ UDUGAMPOLA ★ MINUWANGODA ★ 076 449 3749 ★ A.D. ENGINEERING ★ AMANO GUTTERS ★ i-PANEL CEILINGS ★</textPath>
-    </text>
+    <defs>
+      <path id="curve" d="M 1000 224 C 600 250, 470 800, -40 852"/>
+      <filter id="sh" x="-10%" y="-10%" width="120%" height="120%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#000" flood-opacity=".35"/></filter>
+    </defs>
+    <g fill="none" stroke-linecap="round" filter="url(#sh)">
+      <use href="#curve" stroke="#fff" stroke-width="46"/>
+      <use href="#curve" stroke="#e31e24" stroke-width="34"/>
+      <use href="#curve" stroke="#fff" stroke-width="24"/>
+      <use href="#curve" stroke="#0b4ea2" stroke-width="18"/>
+    </g>
+    <use href="#curve" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="0.1 13" stroke-linecap="round"/>
   </svg>
-</section>
-
-<section class="layer" id="logo">
-  <div class="card"><img src="logo-full.png" alt="A.D. Engineering"><div class="shop">කුමාරගේ පීලි කඩේ</div></div>
 </section>
 
 <section class="layer" id="labels">
@@ -107,16 +100,19 @@
 </section>
 
 <script>
-  const W = 960, H = 840, FOOT = 604, COLS = 4, ROWS = 3;
-  const lineY = x => H - x * H / W;                 // the split: y on the diagonal at x
+  const W = 960, H = 840, HEAD = 236, COLS = 4, ROWS = 3;
+  const bez = (p0,p1,p2,p3,t) => (1-t)**3*p0 + 3*(1-t)**2*t*p1 + 3*(1-t)*t*t*p2 + t**3*p3;
+  const CURVE = []; for (let i = 0; i <= 400; i++){ const t = i/400; CURVE.push([bez(960,600,470,0,t), bez(236,250,800,840,t)]); }
+  const lineY = x => { let best = CURVE[0]; for (const p of CURVE) if (Math.abs(p[0]-x) < Math.abs(best[0]-x)) best = p; return best[1]; };
+  //                 // the split: y on the diagonal at x
   const CEIL = ['ceiling-36','ceiling-43','ceiling-05','ceiling-34','ceiling-30','ceiling-24','ceiling-40','ceiling-12','ceiling-46','ceiling-35'];
   const GUT  = ['gutter-20','gutter-21','gutter-32','gutter-12','gutter-13','gutter-02','gutter-18','gutter-26','gutter-37','gutter-29'];
   // cells in reading order; a cell belongs to a half when any part of it is on that side of the diagonal
   function cells(){
-    const out = [], cw = W / COLS, ch = FOOT / ROWS;
+    const out = [], cw = W / COLS, ch = (H - HEAD) / ROWS;
     for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
-      const x0 = c*cw, y0 = r*ch, x1 = x0+cw, y1 = (r === ROWS-1 ? H : y0+ch);
-      out.push({x0,y0,x1,y1, ceil: y0 < lineY(x0) - 4, gut: y1 > lineY(x1) + 4});
+      const x0 = c*cw, y0 = HEAD + r*ch, x1 = x0+cw, y1 = y0+ch;
+      out.push({x0,y0,x1,y1, ceil: [x0,x1].some(x => y0 < lineY(x) - 4), gut: [x0,x1].some(x => y1 > lineY(x) + 4)});
     }
     return out;
   }

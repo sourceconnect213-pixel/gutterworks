@@ -6,12 +6,13 @@ cd "$(dirname "$0")"
 OUT=out; mkdir -p "$OUT" "$OUT/layers"
 SCALE=10   # 960x840 CSS px x10 = 9600x8400 px = 100 DPI at 96 x 84 inches
 
-node render.js $SCALE "$OUT/AD-Engineering-banner-8x7ft.png"
-for L in ceiling gutter band logo labels footer; do
+node render.js $SCALE "$OUT/AD-Engineering-banner-8x7ft.png"          # 100 DPI, base for the PSD
+node render.js 15 "$OUT/AD-Engineering-banner-8x7ft-150dpi.png"        # 150 DPI print image
+for L in ceiling gutter band labels footer; do
   node render.js $SCALE "$OUT/layers/$L.png" "$L"
 done
 node pdf.js "$OUT/AD-Engineering-banner-8x7ft.pdf"
 
 python3 make_psd.py "$OUT"
-convert "$OUT/AD-Engineering-banner-8x7ft.png" -quality 95 -density 100 -units PixelsPerInch "$OUT/AD-Engineering-banner-8x7ft.jpg"
+convert "$OUT/AD-Engineering-banner-8x7ft-150dpi.png" -quality 95 -units PixelsPerInch -density 150 "$OUT/AD-Engineering-banner-8x7ft-150dpi.jpg"
 ls -la "$OUT"

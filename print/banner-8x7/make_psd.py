@@ -12,8 +12,8 @@ W, H = full.size
 
 psd = PSDImage.new('RGB', (W, H), color=(255, 255, 255))
 names = [('ceiling', 'Ceiling photos (top-left)'), ('gutter', 'Gutter photos (bottom-right)'),
-         ('band', 'Diagonal band'), ('logo', 'Logo card'), ('labels', 'Section labels'),
-         ('footer', 'Footer - text & phone numbers')]
+         ('band', 'Diagonal divider'), ('labels', 'Section labels'),
+         ('footer', 'Header - text & phone numbers')]
 bg = Image.new('RGBA', (W, H), (255, 255, 255, 255))
 psd.append(PixelLayer.frompil(bg, psd, 'Background (white)', 0, 0, compression=Compression.RLE))
 for key, name in names:
