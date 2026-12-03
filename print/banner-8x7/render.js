@@ -21,7 +21,8 @@ const path = require('path'); const fs = require('fs'); const { execFileSync } =
   execFileSync('python3', ['-c', `
 import sys; from PIL import Image; Image.MAX_IMAGE_PIXELS=None
 ims=[Image.open(p) for p in sys.argv[2:]]; W=ims[0].width; H=sum(i.height for i in ims)
-o=Image.new(ims[0].mode,(W,H)); y=0
+mode='RGBA' if any(i.mode=='RGBA' for i in ims) else 'RGB'; ims=[i.convert(mode) for i in ims]
+o=Image.new(mode,(W,H),(0,0,0,0) if mode=='RGBA' else (255,255,255)); y=0
 for i in ims: o.paste(i,(0,y)); y+=i.height
 o.save(sys.argv[1], compress_level=1)`, out, ...parts]);
   parts.forEach(p => fs.unlinkSync(p));
