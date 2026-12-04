@@ -59,8 +59,10 @@
     if (error) throw error;
     return { path, url: sb.storage.from('photos').getPublicUrl(path).data.publicUrl };
   }
-  // photos stored with the website (e.g. images/ceiling/...) are relative: resolve them against the live site
-  const SITE = 'https://sourceconnect213-pixel.github.io/gutterworks/';
+  // photos stored with the website (e.g. images/ceiling/...) are relative: resolve them against the website —
+  // the one this admin page is served from (works on any domain), or the public site inside the Android app
+  const SITE = /^https?:$/.test(location.protocol) && location.hostname !== 'localhost' && /\/admin\//.test(location.pathname)
+    ? new URL('../', location.href).href : 'https://sourceconnect213-pixel.github.io/gutterworks/';
   const imgUrl = u => { try { return new URL(u, SITE).href; } catch { return ''; } };
   const removeFiles = paths => { paths = paths.filter(Boolean); return paths.length ? sb.storage.from('photos').remove(paths) : null; };
 
