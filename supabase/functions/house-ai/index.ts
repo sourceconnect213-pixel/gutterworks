@@ -141,7 +141,7 @@ Deno.serve(async (req) => {
     }),
     gemini(IMAGE_MODELS, {
       contents: [{ role: "user", parts: [photo, { text: editPrompt(gname, ghex) }] }],
-      generationConfig: { responseModalities: ["IMAGE"] },
+      generationConfig: { responseModalities: ["TEXT", "IMAGE"] },
     }),
   ]);
 
@@ -154,7 +154,10 @@ Deno.serve(async (req) => {
 
   let out: { data: string; mimeType: string } | null = null;
   if (editR.status === "fulfilled") {
-    out = editR.value.candidates?.[0]?.content?.parts?.find((p: { inlineData?: unknown }) => p.inlineData)?.inlineData ?? null;
+    const c = editR.value.candidates?.[0];
+    out = c?.content?.parts?.find((p: { inlineData?: unknown }) => p.inlineData)?.inlineData ?? null;
+    if (!out) console.error("image: no picture", JSON.stringify({ finish: c?.finishReason, block: editR.value.promptFeedback,
+      text: c?.content?.parts?.map((p: { text?: string }) => p.text).join(" ").slice(0, 300) }));
   } else console.error("image", editR.reason);
 
   if (!spec && !out) return reply({ error: "ai failed" }, 502, h);
