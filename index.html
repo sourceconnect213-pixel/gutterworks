@@ -364,6 +364,11 @@
   .hv-sw button.on{box-shadow:0 0 0 2.5px var(--blue)}
   .hv-cname{font-size:.85rem;color:var(--muted)}
   .hv-go{width:100%;justify-content:center}
+  .hv-ask{margin:-6px 0 0;font-size:.9rem;color:var(--muted);line-height:1.6}
+  .hv-call{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px;border-radius:14px;background:var(--red);color:#fff;text-decoration:none;box-shadow:0 6px 16px rgba(227,30,36,.25)}
+  .hv-call span{font:700 .95rem "Noto Sans Sinhala",Inter,sans-serif}
+  .hv-call b{font:800 1.35rem Inter,sans-serif;letter-spacing:.02em}
+  .hv-call:hover{filter:brightness(1.05)}
   .hv-go[disabled]{opacity:.55;cursor:not-allowed}
   .hv-status{min-height:1.4em;font-size:.88rem;color:var(--muted);margin:0}
   .hv-status.err{color:var(--red)}
@@ -594,7 +599,7 @@
         <li id="nav-shop" hidden><a href="#shop">භාණ්ඩ</a></li>
         <li id="nav-prices" hidden><a href="#prices">මිල ගණන්</a></li>
         <li><a href="#install">සවිවන ආකාරය</a></li>
-        <li><a href="#visual">AI 3D නිවස</a></li>
+        <li><a href="#visual">සවි කර බලන්න</a></li>
         <li><a href="#projects">අපේ වැඩ</a></li>
         <li><a href="#contact">අමතන්න</a></li>
         <li><a href="tel:+94755350030" class="call">📞 Call Now</a></li>
@@ -819,25 +824,34 @@
 <section id="visual" class="hv">
   <div class="wrap">
     <div class="head reveal">
-      <span class="kicker">AI · 3D</span>
+      <span class="kicker">මිල ගණන් · 3D</span>
       <h2>ඔබේ නිවසට සවි කර බලන්න</h2>
-      <p class="si">නිවසේ ඡායාරූපයක් දාන්න. වැහිපීලි, වඩිම්බු ආවරණ, ඩවුන් පයිප්ප, බිත්ති ෆ්ලෑෂින් සවි කළාම පේන හැටි AI මගින් පෙන්වයි — ඒ වගේම නිවස 3D ආකාරයෙන් හදලා, අවශ්‍ය ද්‍රව්‍ය ලැයිස්තුවත් දෙනවා.</p>
+      <p class="si">මිල ගණන් අහන්න අපිට කතා කරන්න, නැත්නම් WhatsApp කරන්න. වැහිපීලි, වඩිම්බු ආවරණ, ඩවුන් පයිප්ප, බිත්ති ෆ්ලෑෂින් සවි කළාම ඔබේ නිවස පේන හැටි AI එකෙන් හදලා ඕන නම් නිවසේ photo එක WhatsApp කරන්න — අපි හදලා එවන්නම්.</p>
       <div class="bar"></div>
     </div>
     <div class="hv-grid">
       <div class="hv-card reveal">
+        <h3>💬 මිල ගණන් අහන්න</h3>
+        <p class="hv-ask">වැහිපීලි, ඩවුන් පයිප්ප, වඩිම්බු ආවරණ සහ බිත්ති ෆ්ලෑෂින් සඳහා මිල ගණන් දැනගන්න කතා කරන්න.</p>
+        <a class="hv-call" href="tel:+94764493749"><span>📞 කතා කරන්න</span><b>076 449 3749</b></a>
+        <h3>✨ AI එකෙන් හදලා ඕනද?</h3>
+        <p class="hv-ask">ඔබේ නිවසට වැහිපීලි සවි කළාම පේන හැටි AI එකෙන් හදලා බලන්න ඕන නම්, නිවසේ photo එක එක්ක අපිට පණිවිඩයක් එවන්න. අපි හදලා එවන්නම්.</p>
+        <a class="btn btn-wa hv-go" id="hv-ask-wa" href="https://wa.me/94764493749" target="_blank" rel="noopener">💬 WhatsApp පණිවිඩයක් එවන්න</a>
+        <h3>🎨 වැහිපීලි පාට</h3>
+        <div class="hv-sw" id="hv-sw" role="group" aria-label="වැහිපීලි පාට"></div>
+        <span class="hv-cname" id="hv-cname"></span>
+        <p class="hv-note">පාට තෝරලා 3D නිවසේ බලන්න. පණිවිඩයටත් ඒ පාට එකතු වෙනවා.</p>
+        <div id="hv-ai" hidden>
         <h3>1 · නිවසේ ඡායාරූපය</h3>
         <label class="hv-drop" id="hv-drop">
           <input type="file" id="hv-file" accept="image/jpeg,image/png,image/webp">
           <b>📷 ඡායාරූපය තෝරන්න</b>
           <small>වහලේ කෙළවර පේන සේ, ඉදිරිපසින් ගත් ඡායාරූපයක් හොඳයි</small>
         </label>
-        <h3>2 · වැහිපීලි පාට</h3>
-        <div class="hv-sw" id="hv-sw" role="group" aria-label="වැහිපීලි පාට"></div>
-        <span class="hv-cname" id="hv-cname"></span>
         <button type="button" class="btn btn-blue hv-go" id="hv-go" disabled>✨ AI එකෙන් සවි කර පෙන්වන්න</button>
         <p class="hv-status" id="hv-status" aria-live="polite"></p>
-        <p class="hv-note">ඡායාරූපය Google Gemini AI වෙත යවා ප්‍රතිඵලය ලබා ගනී; අපි එය ගබඩා නොකරමු. ඡායාරූපයක් නැතිව වුවත් පහළින් 3D නිවස ඔබටම සකස් කළ හැක.</p>
+        <p class="hv-note">ඡායාරූපය Google Gemini AI වෙත යවා ප්‍රතිඵලය ලබා ගනී; අපි එය ගබඩා නොකරමු.</p>
+        </div>
       </div>
       <div class="reveal">
         <div class="hv-ba" id="hv-ba" hidden>
@@ -982,7 +996,7 @@
   const EDIT = new URLSearchParams(location.search).has('edit');
   const AD_ED = (() => {
     const ROOTS = 'header, .phones, section[id], footer, nav.mbar';
-    const SKIP = '#products, #shop-filters, #gallery, #item-view, #inst-labels, #inst-lines, #inst-cap, #inst-key, #inst-steps, #inst-play, #inst-load, #hv-sw, #hv-cname, #hv-status, #hv-ba, #hv-stage, #hv-mat, #hv-wo, #hv-do, #lb, #yr, .menu-btn, script, style, select, option, textarea, input, svg, .wa-float';
+    const SKIP = '#products, #shop-filters, #gallery, #item-view, #inst-labels, #inst-lines, #inst-cap, #inst-key, #inst-steps, #inst-play, #inst-load, #hv-sw, #hv-cname, #hv-status, #hv-ask-wa, #hv-ai, #hv-ba, #hv-stage, #hv-mat, #hv-wo, #hv-do, #lb, #yr, .menu-btn, script, style, select, option, textarea, input, svg, .wa-float';
     const SET_ID = { 'c-email':'email', 'c-main':'shop_main', 'c-branch':'shop_branch', 'c-hours':'hours', 'c-closed':'closed_note',
                      'st-years':'years', 'st-projects':'projects', 'st-warranty':'warranty' };
     const SET_TEL = { 'tel:+94764493749':'phone_orders', 'tel:+94755350030':'phone_owner' };
@@ -1570,8 +1584,13 @@
 
   // gutter colour
   $('hv-sw').innerHTML = GCOL.map(([n, name, hex], k) => `<button type="button" data-k="${k}" class="${k === gi ? 'on' : ''}" aria-pressed="${k === gi}" title="${n} ${name}" aria-label="${n} ${name}" style="--c:${hex}"></button>`).join('');
-  const showCol = () => { $('hv-cname').textContent = GCOL[gi][0] + ' · ' + GCOL[gi][1];
+  let showCol = () => { $('hv-cname').textContent = GCOL[gi][0] + ' · ' + GCOL[gi][1];
     $('hv-sw').querySelectorAll('button').forEach(b => { const on = +b.dataset.k === gi; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); };
+  const askWa = () => { const num = typeof PHONE !== 'undefined' ? PHONE : '94764493749';
+    const txt = `ආයුබෝවන් A.D. Engineering,\nමගේ නිවසට වැහිපීලි සවි කිරීමට මිල ගණන් දැනගන්න කැමතියි.\nAI එකෙන් වැහිපීලි සවි කළාම නිවස පේන හැටි හදලා දෙන්න පුළුවන්ද? නිවසේ photo එක මෙතනින් එවන්නම්.\nකැමති පාට: ${GCOL[gi][0]} ${GCOL[gi][1]}`;
+    $('hv-ask-wa').href = `https://wa.me/${num}?text=${encodeURIComponent(txt)}`; };
+  const showCol0 = showCol;
+  showCol = () => { showCol0(); askWa(); };
   showCol();
   $('hv-sw').onclick = e => { const b = e.target.closest('button'); if (!b) return; gi = +b.dataset.k; showCol(); set({ gutter: GCOL[gi][2] }); };
 
