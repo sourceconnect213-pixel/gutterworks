@@ -10,8 +10,11 @@
 // Secrets / settings (Supabase → Edge Functions → Secrets):
 //   GEMINI_API_KEY   required. Google AI Studio key. Never put it in the website code.
 //   ALLOWED_ORIGINS  optional, comma separated. Default: the site domain and the GitHub Pages address.
+//   IMAGE_EDIT       optional. "on" = also ask a Gemini image model for a fully redrawn photo (needs a billed key).
+//                    Off by default: the free vision model returns where the eaves and corners are, and the
+//                    website draws the gutters, pipes and flashing on the photo itself.
 //   IMAGE_MODEL      optional. Tried first; then the models in IMAGE_MODELS below.
-//   VISION_MODEL     optional. Default gemini-2.5-flash.
+//   VISION_MODEL     optional. Tried first; then gemini-flash-latest, gemini-3.5-flash-lite, gemini-flash-lite-latest.
 //   PER_VISITOR      optional. Photos per visitor per day (default 5).
 //   PER_DAY          optional. Photos for the whole site per day (default 100).
 // SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are provided by Supabase automatically.
@@ -23,7 +26,8 @@ const env = (k: string, d = "") => Deno.env.get(k) ?? d;
 const KEY = env("GEMINI_API_KEY");
 const ORIGINS = env("ALLOWED_ORIGINS", "https://wahipili-savikaranno.com,https://www.wahipili-savikaranno.com,https://sourceconnect213-pixel.github.io").split(",").map((s) => s.trim()).filter(Boolean);
 const IMAGE_MODELS = [env("IMAGE_MODEL"), "gemini-2.5-flash-image", "gemini-3-pro-image-preview"].filter(Boolean);
-const VISION_MODELS = [env("VISION_MODEL"), "gemini-2.5-flash", "gemini-flash-latest"].filter(Boolean);
+const VISION_MODELS = [env("VISION_MODEL"), "gemini-flash-latest", "gemini-3.5-flash-lite", "gemini-flash-lite-latest"].filter(Boolean);
+const IMAGE_EDIT = env("IMAGE_EDIT") === "on";
 const PER_VISITOR = +env("PER_VISITOR", "5");
 const PER_DAY = +env("PER_DAY", "100");
 const MAX_B64 = 4_000_000; // ≈ 3 MB photo; the site sends ≤ 1280 px JPEGs (~300 KB)
@@ -60,18 +64,20 @@ async function take(ip: string) {
 }
 
 async function gemini(models: string[], body: unknown) {
-  let last = "";
+  const errs: string[] = [];
+  const call = (m: string) => fetch(GEMINI + m + ":generateContent", {
+    method: "POST",
+    headers: { "x-goog-api-key": KEY, "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
   for (const m of models) {
-    const r = await fetch(GEMINI + m + ":generateContent", {
-      method: "POST",
-      headers: { "x-goog-api-key": KEY, "Content-Type": "application/json" },
-      body: JSON.stringify(body),
-    });
+    let r = await call(m);
+    if (r.status === 503) { await r.body?.cancel(); await new Promise((ok) => setTimeout(ok, 1500)); r = await call(m); } // busy: one more try
     if (r.ok) return await r.json();
-    last = `${m}: ${r.status} ${(await r.text()).slice(0, 300)}`;
-    if (r.status !== 404 && r.status !== 400) break; // only a missing / unsupported model is worth trying the next one for
+    errs.push(`${m}: ${r.status} ${(await r.text()).slice(0, 400)}`);
+    if (![400, 404, 500, 503].includes(r.status)) break; // a quota / key problem is the same for every model
   }
-  throw new Error(last);
+  throw new Error(errs.join(" | "));
 }
 
 const SPEC_SCHEMA = {
@@ -86,8 +92,11 @@ const SPEC_SCHEMA = {
     pitch: { type: "NUMBER" },
     wall: { type: "STRING" },
     roofColor: { type: "STRING" },
+    eaves: { type: "ARRAY", items: { type: "OBJECT", properties: { a: { type: "ARRAY", items: { type: "NUMBER" } }, b: { type: "ARRAY", items: { type: "NUMBER" } } }, required: ["a", "b"] } },
+    pipes: { type: "ARRAY", items: { type: "OBJECT", properties: { top: { type: "ARRAY", items: { type: "NUMBER" } }, bottom: { type: "ARRAY", items: { type: "NUMBER" } } }, required: ["top", "bottom"] } },
+    flashing: { type: "ARRAY", items: { type: "OBJECT", properties: { a: { type: "ARRAY", items: { type: "NUMBER" } }, b: { type: "ARRAY", items: { type: "NUMBER" } } }, required: ["a", "b"] } },
   },
-  required: ["is_house", "roof", "floors", "width", "depth", "porch", "pitch", "wall", "roofColor"],
+  required: ["is_house", "roof", "floors", "width", "depth", "porch", "pitch", "wall", "roofColor", "eaves", "pipes", "flashing"],
 };
 
 const SPEC_PROMPT = `You look at a photo of a house in Sri Lanka for a rain-gutter installer.
@@ -98,7 +107,12 @@ floors: 1 or 2.
 width: the length of the front wall in feet (estimate from doors ≈ 7 ft high, windows, people). depth: the side wall in feet.
 porch: true if there is a lean-to roof over a verandah or porch against the main wall.
 pitch: the main roof slope in degrees (usually 15–30).
-wall: the main wall colour as #rrggbb. roofColor: the roof sheet / tile colour as #rrggbb.`;
+wall: the main wall colour as #rrggbb. roofColor: the roof sheet / tile colour as #rrggbb.
+Points are [y, x] normalized to 0-1000 (y down from the top of the photo, x across from the left).
+eaves: each visible bottom edge of a roof (main roof and porch roof) — the outer drip edge of the roof sheets, where a rain gutter hangs. Give the two end points a and b exactly on that edge. Follow the actual roof edge pixels; do not use ceiling, beam, wall or window lines. Skip the sloping edges of gable triangles and ridges.
+pipes: down pipe routes at the outer ends of those eaves next to a wall corner or post: top = the point on the roof edge, bottom = the point straight below where the wall or post meets the ground.
+flashing: each visible line where a lower roof (porch / verandah / lean-to) meets a wall above it, end points a and b.
+Use empty arrays when nothing of that kind is visible.`;
 
 const editPrompt = (name: string, hex: string) =>
   `Edit this photo of a house. Keep the house, roof, walls, windows, garden, sky, lighting and camera angle exactly the same — do not redesign anything.
@@ -139,10 +153,10 @@ Deno.serve(async (req) => {
       contents: [{ role: "user", parts: [photo, { text: SPEC_PROMPT }] }],
       generationConfig: { responseMimeType: "application/json", responseSchema: SPEC_SCHEMA, temperature: 0.2 },
     }),
-    gemini(IMAGE_MODELS, {
+    IMAGE_EDIT ? gemini(IMAGE_MODELS, {
       contents: [{ role: "user", parts: [photo, { text: editPrompt(gname, ghex) }] }],
       generationConfig: { responseModalities: ["TEXT", "IMAGE"] },
-    }),
+    }) : Promise.resolve(null),
   ]);
 
   let spec: Record<string, unknown> | null = null;
@@ -153,12 +167,12 @@ Deno.serve(async (req) => {
   if (spec && spec.is_house === false) return reply({ error: "not a house" }, 422, h);
 
   let out: { data: string; mimeType: string } | null = null;
-  if (editR.status === "fulfilled") {
+  if (editR.status === "fulfilled" && editR.value) {
     const c = editR.value.candidates?.[0];
     out = c?.content?.parts?.find((p: { inlineData?: unknown }) => p.inlineData)?.inlineData ?? null;
     if (!out) console.error("image: no picture", JSON.stringify({ finish: c?.finishReason, block: editR.value.promptFeedback,
       text: c?.content?.parts?.map((p: { text?: string }) => p.text).join(" ").slice(0, 300) }));
-  } else console.error("image", editR.reason);
+  } else if (editR.status === "rejected") console.error("image", editR.reason);
 
   if (!spec && !out) return reply({ error: "ai failed" }, 502, h);
   return reply({ spec, image: out?.data ?? null, mime: out?.mimeType ?? null }, 200, h);
