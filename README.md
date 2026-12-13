@@ -8,9 +8,10 @@ Website for A.D. Engineering (Amano gutters, i-Panel ceilings, iron roofing).
 
 ## Live site
 
-https://sourceconnect213-pixel.github.io/gutterworks/
+https://wahipili-savikaranno.com/ (old address https://sourceconnect213-pixel.github.io/gutterworks/ redirects here)
 
-The site is served by GitHub Pages from the `gh-pages` branch.
+The site is served by GitHub Pages from the `gh-pages` branch. The domain is registered at Cloudflare
+(DNS: 4 A records to GitHub Pages + `www` CNAME); the `CNAME` file in the repo keeps it attached.
 After changing anything, update that branch too:
 
     git push origin HEAD:gh-pages
