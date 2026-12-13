@@ -9,7 +9,7 @@
 //
 // Secrets / settings (Supabase → Edge Functions → Secrets):
 //   GEMINI_API_KEY   required. Google AI Studio key. Never put it in the website code.
-//   ALLOWED_ORIGINS  optional, comma separated. Default: the GitHub Pages site.
+//   ALLOWED_ORIGINS  optional, comma separated. Default: the site domain and the GitHub Pages address.
 //   IMAGE_MODEL      optional. Tried first; then the models in IMAGE_MODELS below.
 //   VISION_MODEL     optional. Default gemini-2.5-flash.
 //   PER_VISITOR      optional. Photos per visitor per day (default 5).
@@ -21,7 +21,7 @@
 
 const env = (k: string, d = "") => Deno.env.get(k) ?? d;
 const KEY = env("GEMINI_API_KEY");
-const ORIGINS = env("ALLOWED_ORIGINS", "https://sourceconnect213-pixel.github.io").split(",").map((s) => s.trim()).filter(Boolean);
+const ORIGINS = env("ALLOWED_ORIGINS", "https://wahipili-savikaranno.com,https://www.wahipili-savikaranno.com,https://sourceconnect213-pixel.github.io").split(",").map((s) => s.trim()).filter(Boolean);
 const IMAGE_MODELS = [env("IMAGE_MODEL"), "gemini-2.5-flash-image", "gemini-3-pro-image-preview"].filter(Boolean);
 const VISION_MODELS = [env("VISION_MODEL"), "gemini-2.5-flash", "gemini-flash-latest"].filter(Boolean);
 const PER_VISITOR = +env("PER_VISITOR", "5");
