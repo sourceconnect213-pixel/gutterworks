@@ -348,6 +348,57 @@
 
 
 
+  /* ================= AI house visualiser ================= */
+  .hv{background:linear-gradient(180deg,#f4f8fd,#fff)}
+  .hv-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:22px;align-items:start}
+  .hv-card{background:#fff;border:1.5px solid #dfe5ee;border-radius:18px;padding:18px;display:grid;gap:14px}
+  .hv-card h3{margin:0;font:800 1.05rem "Noto Sans Sinhala",Inter,sans-serif;color:var(--ink)}
+  .hv-drop{position:relative;display:grid;place-items:center;text-align:center;gap:6px;min-height:170px;border:2px dashed #b9c7da;border-radius:14px;background:#f7faff;color:var(--muted);cursor:pointer;padding:14px;overflow:hidden}
+  .hv-drop:hover,.hv-drop.over{border-color:var(--blue);background:#eef4fd}
+  .hv-drop b{color:var(--blue);font-family:"Noto Sans Sinhala";font-size:1rem}
+  .hv-drop small{font-size:.8rem}
+  .hv-drop img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .hv-drop input{position:absolute;width:1px;height:1px;opacity:0}
+  .hv-sw{display:flex;flex-wrap:wrap;gap:8px}
+  .hv-sw button{width:34px;height:34px;border-radius:50%;border:3px solid #fff;background:var(--c);box-shadow:0 0 0 1.5px #c9d3e0;cursor:pointer}
+  .hv-sw button.on{box-shadow:0 0 0 2.5px var(--blue)}
+  .hv-cname{font-size:.85rem;color:var(--muted)}
+  .hv-go{width:100%;justify-content:center}
+  .hv-go[disabled]{opacity:.55;cursor:not-allowed}
+  .hv-status{min-height:1.4em;font-size:.88rem;color:var(--muted);margin:0}
+  .hv-status.err{color:var(--red)}
+  .hv-note{font-size:.78rem;color:var(--muted);margin:0}
+  .hv-ba{position:relative;border-radius:18px;overflow:hidden;border:1.5px solid #dfe5ee;background:#000;margin-bottom:14px;touch-action:none;user-select:none}
+  .hv-ba[hidden]{display:none}
+  .hv-ba img{display:block;width:100%;height:auto}
+  .hv-ba .hv-before{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--x,50%)) 0 0)}
+  .hv-ba .hv-before img{height:100%;object-fit:cover}
+  .hv-ba .hv-knob{position:absolute;top:0;bottom:0;left:var(--x,50%);width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 6px rgba(0,0,0,.4)}
+  .hv-ba .hv-knob::after{content:"⟷";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;background:#fff;color:var(--blue);display:grid;place-items:center;font-weight:800;box-shadow:0 3px 10px rgba(0,0,0,.25)}
+  .hv-ba .hv-tagl,.hv-ba .hv-tagr{position:absolute;top:10px;padding:4px 10px;border-radius:20px;background:rgba(0,0,0,.55);color:#fff;font:700 .75rem "Noto Sans Sinhala",Inter,sans-serif}
+  .hv-ba .hv-tagl{left:10px}.hv-ba .hv-tagr{right:10px}
+  .hv-ba input[type=range]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+  .hv-stage{position:relative;height:min(520px,70vh);min-height:360px;border:1.5px solid #dfe5ee;border-radius:18px;overflow:hidden;background:#dfeaf6}
+  .hv-stage canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block;cursor:grab}
+  .hv-stage .inst-load{z-index:1}
+  .hv-badge{position:absolute;left:12px;top:12px;z-index:2;padding:5px 12px;border-radius:20px;background:rgba(255,255,255,.92);color:var(--blue);font:700 .78rem "Noto Sans Sinhala",Inter,sans-serif;box-shadow:0 2px 8px rgba(15,35,70,.12)}
+  .hv-ctl{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;align-items:end}
+  .hv-ctl .pick{flex:1 1 150px}
+  .hv-ctl input[type=range]{width:100%;min-height:36px;accent-color:var(--blue)}
+  .hv-ctl output{font-weight:800;color:var(--ink)}
+  .hv-seg{display:inline-flex;border:1.5px solid #c9d3e0;border-radius:24px;overflow:hidden;background:#fff}
+  .hv-seg button{font:700 .88rem "Noto Sans Sinhala",Inter,sans-serif;min-height:42px;padding:0 14px;border:0;background:#fff;color:var(--blue);cursor:pointer}
+  .hv-seg button.on{background:var(--blue);color:#fff}
+  .hv-mat{margin-top:16px;border:1.5px solid #dfe5ee;border-radius:14px;overflow:hidden;background:#fff}
+  .hv-mat table{width:100%;border-collapse:collapse;font-size:.9rem}
+  .hv-mat th,.hv-mat td{padding:9px 12px;border-bottom:1px solid #eef1f6;text-align:left}
+  .hv-mat td:last-child,.hv-mat th:last-child{text-align:right;font-weight:800;white-space:nowrap}
+  .hv-mat td small{display:block;color:var(--muted);font-size:.75rem}
+  .hv-mat caption{caption-side:bottom;padding:10px 12px;font-size:.78rem;color:var(--muted);text-align:left}
+  .hv-send{margin-top:14px;display:flex;flex-wrap:wrap;gap:10px}
+  @media (max-width:900px){.hv-grid{grid-template-columns:1fr}}
+  @media (max-width:600px){.hv-stage{height:430px;min-height:0}}
+
   /* ================= Installation diagram ================= */
   .install{background:#fff}
   .inst-stage{position:relative;height:min(640px,78vh);min-height:420px;background:#fff;border:1.5px solid #dfe5ee;border-radius:18px;overflow:hidden}
@@ -543,6 +594,7 @@
         <li id="nav-shop" hidden><a href="#shop">භාණ්ඩ</a></li>
         <li id="nav-prices" hidden><a href="#prices">මිල ගණන්</a></li>
         <li><a href="#install">සවිවන ආකාරය</a></li>
+        <li><a href="#visual">AI 3D නිවස</a></li>
         <li><a href="#projects">අපේ වැඩ</a></li>
         <li><a href="#contact">අමතන්න</a></li>
         <li><a href="tel:+94755350030" class="call">📞 Call Now</a></li>
@@ -764,6 +816,59 @@
   </div>
 </section>
 
+<section id="visual" class="hv">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="kicker">AI · 3D</span>
+      <h2>ඔබේ නිවසට සවි කර බලන්න</h2>
+      <p class="si">නිවසේ ඡායාරූපයක් දාන්න. වැහිපීලි, වඩිම්බු ආවරණ, ඩවුන් පයිප්ප, බිත්ති ෆ්ලෑෂින් සවි කළාම පේන හැටි AI මගින් පෙන්වයි — ඒ වගේම නිවස 3D ආකාරයෙන් හදලා, අවශ්‍ය ද්‍රව්‍ය ලැයිස්තුවත් දෙනවා.</p>
+      <div class="bar"></div>
+    </div>
+    <div class="hv-grid">
+      <div class="hv-card reveal">
+        <h3>1 · නිවසේ ඡායාරූපය</h3>
+        <label class="hv-drop" id="hv-drop">
+          <input type="file" id="hv-file" accept="image/jpeg,image/png,image/webp">
+          <b>📷 ඡායාරූපය තෝරන්න</b>
+          <small>වහලේ කෙළවර පේන සේ, ඉදිරිපසින් ගත් ඡායාරූපයක් හොඳයි</small>
+        </label>
+        <h3>2 · වැහිපීලි පාට</h3>
+        <div class="hv-sw" id="hv-sw" role="group" aria-label="වැහිපීලි පාට"></div>
+        <span class="hv-cname" id="hv-cname"></span>
+        <button type="button" class="btn btn-blue hv-go" id="hv-go" disabled>✨ AI එකෙන් සවි කර පෙන්වන්න</button>
+        <p class="hv-status" id="hv-status" aria-live="polite"></p>
+        <p class="hv-note">ඡායාරූපය Google Gemini AI වෙත යවා ප්‍රතිඵලය ලබා ගනී; අපි එය ගබඩා නොකරමු. ඡායාරූපයක් නැතිව වුවත් පහළින් 3D නිවස ඔබටම සකස් කළ හැක.</p>
+      </div>
+      <div class="reveal">
+        <div class="hv-ba" id="hv-ba" hidden>
+          <img id="hv-after" alt="AI මගින් වැහිපීලි සවි කළ නිවස">
+          <div class="hv-before"><img id="hv-before" alt="ඔබේ ඡායාරූපය"></div>
+          <span class="hv-tagl">පෙර</span><span class="hv-tagr">පසු · AI</span>
+          <div class="hv-knob"></div>
+          <input type="range" id="hv-x" min="0" max="100" value="50" aria-label="පෙර / පසු">
+        </div>
+        <div class="hv-stage" id="hv-stage">
+          <span class="hv-badge" id="hv-badge">3D · ඇඟිල්ලෙන් කරකවන්න</span>
+          <div class="inst-load" id="hv-load">3D නිවස loading…</div>
+        </div>
+        <div class="hv-ctl inst-opts" id="hv-ctl">
+          <span class="hv-seg" id="hv-roof"><button type="button" data-v="hip" class="on">හිප් වහල</button><button type="button" data-v="gable">ගේබල් වහල</button></span>
+          <span class="hv-seg" id="hv-floors"><button type="button" data-v="1" class="on">තට්ටු 1</button><button type="button" data-v="2">තට්ටු 2</button></span>
+          <button type="button" class="tg on" id="hv-porch" aria-pressed="true">ඉස්තෝප්පුව <span>Porch</span></button>
+          <button type="button" class="tg on" id="hv-fit" aria-pressed="true">සවි කළ පසු <span>Fitted</span></button>
+          <button type="button" class="tg on" id="hv-lbl" aria-pressed="true">නම් <span>Labels</span></button>
+          <label class="pick">දිග (අඩි) <output id="hv-wo">40</output><input type="range" id="hv-w" min="16" max="90" step="1" value="40"></label>
+          <label class="pick">පළල (අඩි) <output id="hv-do">30</output><input type="range" id="hv-d" min="14" max="70" step="1" value="30"></label>
+        </div>
+        <div class="hv-mat" id="hv-mat"></div>
+        <div class="hv-send">
+          <a class="btn btn-wa" id="hv-wa" href="#" target="_blank" rel="noopener">💬 මෙම ලැයිස්තුව WhatsApp කරන්න</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="projects">
   <div class="wrap">
     <div class="head reveal">
@@ -877,7 +982,7 @@
   const EDIT = new URLSearchParams(location.search).has('edit');
   const AD_ED = (() => {
     const ROOTS = 'header, .phones, section[id], footer, nav.mbar';
-    const SKIP = '#products, #shop-filters, #gallery, #item-view, #inst-labels, #inst-lines, #inst-cap, #inst-key, #inst-steps, #inst-play, #inst-load, #lb, #yr, .menu-btn, script, style, select, option, textarea, input, svg, .wa-float';
+    const SKIP = '#products, #shop-filters, #gallery, #item-view, #inst-labels, #inst-lines, #inst-cap, #inst-key, #inst-steps, #inst-play, #inst-load, #hv-sw, #hv-cname, #hv-status, #hv-ba, #hv-stage, #hv-mat, #hv-wo, #hv-do, #lb, #yr, .menu-btn, script, style, select, option, textarea, input, svg, .wa-float';
     const SET_ID = { 'c-email':'email', 'c-main':'shop_main', 'c-branch':'shop_branch', 'c-hours':'hours', 'c-closed':'closed_note',
                      'st-years':'years', 'st-projects':'projects', 'st-warranty':'warranty' };
     const SET_TEL = { 'tel:+94764493749':'phone_orders', 'tel:+94755350030':'phone_owner' };
@@ -1451,6 +1556,133 @@
   toggle(lblBtn, 'setLabels'); toggle(arrBtn, 'setArrows');
   // show any gutter / valance board from the items, installed
   gSel.onchange = vSel.onchange = () => { if (!lib) return; locked = true; mount({ t: 7 * 2.4, playing: false, view: 'section' }); };   // show the chosen items fully installed
+</script>
+<script type="module">
+  // AI house visualiser: photo → Gemini (supabase/functions/house-ai) → before/after picture + 3D house (house3d.js)
+  // Works without the AI too: the 3D house can be set up by hand with the controls.
+  const $ = id => document.getElementById(id);
+  const CFG = window.AD_CONFIG || {};
+  const H_V = '20261211a';
+  const GCOL = [['01','Dark Chocolate Brown','#4a3c38'], ['02','Terracotta Red','#a9504f'], ['03','Off White','#e4ddcf'],
+    ['04','Forest Green','#1f4a2d'], ['05','Beige','#a69c88'], ['06','Royal Blue','#2b4fa3'], ['07','Black','#1d1d1f']];
+  let gi = 0, photo = null, view = null, lib = null, spec = null, fromAi = false;
+  const say = (t, err) => { const el = $('hv-status'); el.textContent = t; el.classList.toggle('err', !!err); };
+
+  // gutter colour
+  $('hv-sw').innerHTML = GCOL.map(([n, name, hex], k) => `<button type="button" data-k="${k}" class="${k === gi ? 'on' : ''}" aria-pressed="${k === gi}" title="${n} ${name}" aria-label="${n} ${name}" style="--c:${hex}"></button>`).join('');
+  const showCol = () => { $('hv-cname').textContent = GCOL[gi][0] + ' · ' + GCOL[gi][1];
+    $('hv-sw').querySelectorAll('button').forEach(b => { const on = +b.dataset.k === gi; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); };
+  showCol();
+  $('hv-sw').onclick = e => { const b = e.target.closest('button'); if (!b) return; gi = +b.dataset.k; showCol(); set({ gutter: GCOL[gi][2] }); };
+
+  // 3D house — loaded when the section comes near the screen
+  async function boot(){
+    if (lib) return;
+    lib = await import(`./house3d.js?v=${H_V}`);
+    spec = lib.clean(spec || { ...lib.DEFAULT, gutter: GCOL[gi][2] });
+    $('hv-load').remove();
+    view = lib.mountHouse($('hv-stage'), spec);
+    view.setLabels($('hv-lbl').classList.contains('on')); view.setFittings($('hv-fit').classList.contains('on'));
+    syncCtl(); showMat();
+  }
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)){ io.disconnect(); boot().catch(err => { console.warn(err); $('hv-load').textContent = '3D load failed'; }); } }, { rootMargin: '300px' }) : null;
+  io ? io.observe($('hv-stage')) : boot();
+
+  function set(patch, refit){
+    spec = lib ? lib.clean({ ...spec, ...patch }) : { ...(spec || {}), ...patch };
+    if (view){ view.update(spec, refit); syncCtl(); showMat(); }
+  }
+  function syncCtl(){
+    const seg = (id, v) => $(id).querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.v === String(v)));
+    seg('hv-roof', spec.roof); seg('hv-floors', spec.floors);
+    const p = $('hv-porch'); p.classList.toggle('on', spec.porch); p.setAttribute('aria-pressed', spec.porch);
+    $('hv-w').value = spec.width; $('hv-wo').textContent = Math.round(spec.width);
+    $('hv-d').value = spec.depth; $('hv-do').textContent = Math.round(spec.depth);
+  }
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  function showMat(){
+    const rows = view.materials();
+    $('hv-mat').innerHTML = `<table><thead><tr><th>අවශ්‍ය ද්‍රව්‍ය</th><th>ප්‍රමාණය</th></tr></thead><tbody>${
+      rows.map(([si, en, v]) => `<tr><td>${esc(si)}<small>${esc(en)}</small></td><td>${esc(v)}</td></tr>`).join('')}</tbody>
+      <caption>${fromAi ? 'AI ඡායාරූපයෙන් ඇස්තමේන්තු කළ ප්‍රමාණ' : 'ඇස්තමේන්තුවක් පමණි'} — නිවැරදි මිනුම් සහ මිල අපේ කණ්ඩායම ස්ථානය බලා දෙනු ඇත.</caption></table>`;
+    const roofName = spec.roof === 'hip' ? 'හිප් වහල' : 'ගේබල් වහල';
+    const txt = `ආයුබෝවන් A.D. Engineering,\nමගේ නිවසට වැහිපීලි සවි කිරීමට මිල ගණන් අවශ්‍යයි.\n\n` +
+      `නිවස: ${roofName}, තට්ටු ${spec.floors}, අඩි ${Math.round(spec.width)} × ${Math.round(spec.depth)}${spec.porch ? ', ඉස්තෝප්පුව සමඟ' : ''}\n` +
+      `වැහිපීලි පාට: ${GCOL[gi][0]} ${GCOL[gi][1]}\n\n` + rows.map(([si, en, v]) => `• ${si} (${en}): ${v}`).join('\n') +
+      `\n\n(වෙබ් අඩවියේ 3D ඇස්තමේන්තුව)`;
+    $('hv-wa').href = `https://wa.me/${typeof PHONE !== 'undefined' ? PHONE : '94764493749'}?text=${encodeURIComponent(txt)}`;
+  }
+
+  // controls
+  $('hv-roof').onclick = e => { const b = e.target.closest('button'); if (b) set({ roof: b.dataset.v }); };
+  $('hv-floors').onclick = e => { const b = e.target.closest('button'); if (b) set({ floors: +b.dataset.v }); };
+  $('hv-porch').onclick = () => set({ porch: !spec.porch });
+  const tog = (id, fn) => $(id).onclick = () => { const b = $(id), on = !b.classList.contains('on'); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); view && fn(on); };
+  tog('hv-fit', on => view.setFittings(on));
+  tog('hv-lbl', on => view.setLabels(on));
+  let rt = 0;
+  for (const [id, key, out] of [['hv-w', 'width', 'hv-wo'], ['hv-d', 'depth', 'hv-do']])
+    $(id).oninput = e => { $(out).textContent = e.target.value; clearTimeout(rt); rt = setTimeout(() => set({ [key]: +e.target.value }), 120); };
+
+  // photo
+  const pick = f => {
+    if (!f || !/^image\//.test(f.type)) return say('කරුණාකර ඡායාරූපයක් තෝරන්න.', true);
+    photo = f; const url = URL.createObjectURL(f);
+    let img = $('hv-drop').querySelector('img'); if (!img){ img = document.createElement('img'); img.alt = ''; $('hv-drop').appendChild(img); }
+    img.src = url; $('hv-before').src = url;
+    $('hv-go').disabled = false; say('හරි! දැන් “AI එකෙන් සවි කර පෙන්වන්න” ඔබන්න.');
+  };
+  $('hv-file').onchange = e => pick(e.target.files[0]);
+  const drop = $('hv-drop');
+  drop.ondragover = e => { e.preventDefault(); drop.classList.add('over'); };
+  drop.ondragleave = () => drop.classList.remove('over');
+  drop.ondrop = e => { e.preventDefault(); drop.classList.remove('over'); pick(e.dataTransfer.files[0]); };
+
+  // phone photos are big: send a ≤ 1280 px JPEG
+  async function shrink(f){
+    const bmp = await createImageBitmap(f);
+    const k = Math.min(1, 1280 / Math.max(bmp.width, bmp.height));
+    const c = document.createElement('canvas'); c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+    c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+    const url = c.toDataURL('image/jpeg', 0.86);
+    return url.slice(url.indexOf(',') + 1);
+  }
+
+  const ERR = { limit: 'අද දිනට AI භාවිත සීමාව ඉක්මවා ඇත. හෙට නැවත උත්සාහ කරන්න, නැත්නම් පහළ 3D නිවස අතින් සකසන්න.',
+    'not a house': 'මෙම ඡායාරූපයේ නිවසක් හඳුනා ගත නොහැක. නිවසේ පිටත පේන ඡායාරූපයක් දාන්න.',
+    'not configured': 'AI සේවාව තවම සක්‍රිය කර නැත. පහළ 3D නිවස අතින් සකසා බලන්න.' };
+  $('hv-go').onclick = async () => {
+    if (!photo) return;
+    if (!CFG.SUPABASE_URL) return say(ERR['not configured'], true);
+    const go = $('hv-go'); go.disabled = true;
+    say('AI එක ඔබේ නිවස බලමින් සිටී… (තත්පර 20–40ක් පමණ)');
+    try {
+      const image = await shrink(photo);
+      const r = await fetch(CFG.SUPABASE_URL.replace(/\/$/, '') + '/functions/v1/house-ai', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', apikey: CFG.SUPABASE_KEY, Authorization: 'Bearer ' + CFG.SUPABASE_KEY },
+        body: JSON.stringify({ image, mime: 'image/jpeg', gutter: { name: GCOL[gi][1], hex: GCOL[gi][2] } })
+      });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(ERR[j.error] || (r.status === 404 ? ERR['not configured'] : 'AI සේවාවේ දෝෂයක්. ටික වේලාවකින් නැවත උත්සාහ කරන්න.'));
+      if (j.image){
+        $('hv-after').src = `data:${j.mime || 'image/png'};base64,${j.image}`;
+        $('hv-ba').hidden = false; $('hv-x').value = 50; $('hv-ba').style.setProperty('--x', '50%');
+      }
+      if (j.spec){
+        fromAi = true;
+        const { is_house, ...s } = j.spec;
+        await boot(); set({ ...s, gutter: GCOL[gi][2] }, true);
+        $('hv-badge').textContent = '3D · AI ඡායාරූපයෙන් හැදුවා';
+      }
+      say(j.image ? 'මෙන්න! මැද ඉර ඇදලා පෙර / පසු බලන්න. 3D නිවස සහ ද්‍රව්‍ය ලැයිස්තුව පහළින්.' : '3D නිවස ඡායාරූපයෙන් හැදුවා (පින්තූරය සෑදීමට නොහැකි විය).');
+      $('hv-ba').hidden || $('hv-ba').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+    } catch (err) {
+      console.warn(err);
+      say(err.message && /[඀-෿]/.test(err.message) ? err.message : 'සම්බන්ධ වීමට නොහැකි විය. අන්තර්ජාලය පරීක්ෂා කර නැවත උත්සාහ කරන්න.', true);
+    } finally { go.disabled = false; }
+  };
+  $('hv-x').oninput = e => $('hv-ba').style.setProperty('--x', e.target.value + '%');
 </script>
 </body>
 </html>
