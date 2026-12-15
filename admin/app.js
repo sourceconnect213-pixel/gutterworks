@@ -64,9 +64,9 @@
   const SITE = /^https?:$/.test(location.protocol) && location.hostname !== 'localhost' && /\/admin\//.test(location.pathname)
     ? new URL('../', location.href).href : 'https://sourceconnect213-pixel.github.io/gutterworks/';
   const imgUrl = u => { try { return new URL(u, SITE).href; } catch { return ''; } };
-  // stock photos (AI-finished from each item's exact 3D shape) for items that have no uploaded photo yet
-  const STOCK_PHOTOS = 'box12 g18a g18b g18c g18d g18e gutter12 flash12 flash18a flash18b flash18c val9a val9b val12a val12b val12c val12d pipe18 wall12a wall12b ridge18a ridge18b'.split(' ');
-  const stockPhoto = p => { if (!p.image_url && STOCK_PHOTOS.includes(p.model)) p.image_url = 'images/items/' + p.model + '.jpg'; return p; };
+  // stock photos (AI-finished from each item's exact 3D shape); a photo uploaded in the admin (http URL) still wins
+  const STOCK_PHOTOS = 'box12 g18a g18b g18c g18d g18e gutter12 flash12 flash18a flash18b flash18c val9a val9b val12a val12b val12c val12d pipe18 wall12a wall12b ridge18a ridge18b ceil-cove ceil-gi-angle ceil-gi-channel ceil-h-joiner ceil-main-tee ceil-u-trim ceil-wall-angle'.split(' ');
+  const stockPhoto = p => { if (STOCK_PHOTOS.includes(p.model) && !/^https?:/.test(p.image_url || '')) p.image_url = 'images/items/' + p.model + '.jpg'; return p; };
   const removeFiles = paths => { paths = paths.filter(Boolean); return paths.length ? sb.storage.from('photos').remove(paths) : null; };
 
   // ---------- auth ----------
