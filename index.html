@@ -1068,6 +1068,9 @@
   const CAT = {gutter:'වැහිපීලි', ceiling:'සිවිලිම්', roofing:'වහල', other:'වෙනත්'};
   const money = n => 'Rs. ' + Number(n).toLocaleString('en-LK', {maximumFractionDigits:2});
   let PRODUCTS = [], CATS = [], shopMain = null, shopSub = 'all';
+  // stock photos (AI-finished from each item's exact 3D shape) for items that have no uploaded photo yet
+  const STOCK_PHOTOS = 'box12 g18a g18b g18c g18d g18e gutter12 flash12 flash18a flash18b flash18c val9a val9b val12a val12b val12c val12d pipe18 wall12a wall12b ridge18a ridge18b'.split(' ');
+  const stockPhoto = p => { if (!p.image_url && STOCK_PHOTOS.includes(p.model)) p.image_url = 'images/items/' + p.model + '.jpg'; return p; };
   const kids = id => CATS.filter(c => (c.parent_id ?? null) == (id ?? null)).sort((a,b)=>(a.sort-b.sort)||(a.id-b.id));
   const bigLabel = n => { const m = String(n).match(/\d+(\.\d+)?\s*("|”|inch|in\b|mm|ft)?/i); return m ? m[0].replace(/\s*(inch|in)\b/i,'"').replace(/\s+/g,'') : String(n).split(/\s+/)[0]; };
   const hasProf = p => !!(p.model && window.AD_PROFILES && AD_PROFILES[p.model]);
@@ -1152,7 +1155,7 @@
     root.querySelectorAll('a.btn-wa').forEach(a => a.href = waLink(p));
   }
   const media = (p, cls='') => hasProf(p)
-    ? `<div class="pimg p3d ${cls}" data-model="${esc(p.model)}" data-color="${colOf(p)[2]}"></div>`
+    ? `<div class="pimg p3d ${cls}" data-model="${esc(p.model)}" data-color="${colOf(p)[2]}" data-img="${esc(p.image_url || '')}"></div>`
     : hasPack(p)
     ? `<div class="pimg p3d ${cls}" data-kind="pack" data-model="${esc(p.model)}" data-img="${esc(p.image_url || '')}"></div>`
     : hasCeil(p)
@@ -1307,7 +1310,7 @@
         setCount('st-years', s.years); setCount('st-projects', s.projects); setCount('st-warranty', s.warranty);
       }
       if (pr.length){
-        PRODUCTS = pr; CATS = Array.isArray(ct) ? ct : [];
+        PRODUCTS = pr.map(stockPhoto); CATS = Array.isArray(ct) ? ct : [];
         renderShop();
         document.getElementById('shop').hidden=false; document.getElementById('nav-shop').hidden=false;
         { const m = location.hash.match(/^#item-(\d+)$/); if (m) openItem(m[1], false); }
