@@ -29,12 +29,13 @@
   .topbar b{color:#fff}
   header{position:sticky;top:0;z-index:50;background:#fff;box-shadow:0 2px 14px rgba(11,78,162,.12)}
   .nav{display:flex;align-items:center;justify-content:space-between;height:78px}
-  .brand{display:flex;align-items:center;gap:10px}
+  .brand{display:flex;align-items:center;gap:10px;flex-shrink:0;margin-right:18px}
   .brand img{height:50px;width:auto}
   .brand-text{font-family:Oswald;font-weight:700;font-size:1.65rem;line-height:1}
   .brand-text .r{color:var(--red)} .brand-text .b{color:var(--blue)}
   .brand-text small{display:block;font-family:Inter;font-weight:600;font-size:.62rem;letter-spacing:.32em;color:#444;margin-top:4px}
-  nav ul{display:flex;gap:28px;list-style:none;font-weight:600;font-size:.95rem;align-items:center}
+  nav ul{display:flex;gap:clamp(14px,1.6vw,28px);list-style:none;font-weight:600;font-size:.95rem;align-items:center}
+  nav a{white-space:nowrap}
   nav a:hover{color:var(--blue)}
   nav .call{background:var(--red);color:#fff;padding:10px 18px;border-radius:40px}
   nav .call:hover{background:var(--red-d);color:#fff}
@@ -174,6 +175,13 @@
   .wa-float{position:fixed;right:20px;bottom:20px;z-index:60;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 25px rgba(0,0,0,.25)}
   .wa-float svg{width:32px;height:32px;fill:#fff}
 
+  @media (max-width:1340px){
+    nav ul{display:none;position:absolute;top:78px;left:0;right:0;flex-direction:column;gap:0;background:#fff;box-shadow:0 10px 20px rgba(0,0,0,.1);align-items:stretch}
+    nav ul.open{display:flex}
+    nav li a{display:block;padding:14px 22px;border-top:1px solid var(--line)}
+    nav .call{border-radius:0}
+    .menu-btn{display:grid;place-items:center}
+  }
   @media (max-width:980px){
     nav ul{display:none;position:absolute;top:78px;left:0;right:0;flex-direction:column;gap:0;background:#fff;box-shadow:0 10px 20px rgba(0,0,0,.1);align-items:stretch}
     nav ul.open{display:flex}
@@ -473,7 +481,7 @@
     .prod .order,.btn{min-height:44px}
     .c-row a{display:inline-block;padding:9px 0}
   }
-  @media (max-width:980px){ .menu-btn{display:grid;place-items:center} }
+  @media (max-width:1340px){ .menu-btn{display:grid;place-items:center} }
   @media (max-width:820px){
     .wa-float{display:none}
     .mbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:70;
@@ -550,9 +558,14 @@
   .svc .img{transition:background-size .6s}
   .g{animation:fadeUp .6s both}
 
+  /* "Reduce motion" / "Remove animations" switched on in the phone or computer settings:
+     keep the gentle animations (fades, slide-ins, rain, slow photo zoom, logo shine),
+     stop only the shaking and bouncing ones */
   @media (prefers-reduced-motion:reduce){
-    *,*::before,*::after{animation:none!important;transition:none!important}
-    .reveal{opacity:1;transform:none}
+    .ring svg,.badge.float{animation:none!important}
+    .hero-logo{animation:fadeUp .8s both}
+    .badge{animation:fadeUp .8s 1s both}
+    .hero-photo{animation-duration:30s}
   }
 </style>
 </head>
